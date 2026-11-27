@@ -1,0 +1,11 @@
+{"score": 6,
+ "subscores": {"hook": 7, "story_pacing": 7, "graphics": 7, "captions": 8, "layout_footage": 6, "audio": 7},
+ "defects": [
+  {"t": 21.77, "what": "Broken render. The video stream ends at 21.767 s (653 frames, last pts 21.733) but the audio runs to 22.266 s. The planned FZ2 freeze with its 6% punch and scratch (21.77-22.27) is not in the video track, so the last 0.5 s is audio over whatever the player does (hold the last frame, or go black). r01's streams matched (23.433 / 23.433)."}
+ ],
+ "top_fixes": [
+  "21.77-22.27: re-render so the video track carries the FZ2 freeze, punch and scratch all the way to 22.27. Add an output rule that fails when the video and audio stream durations differ by more than 1 frame. The rule check and the evidence pack both missed this.",
+  "0.00-1.00 hook face: under the title Speed's eyes are down and his mouth is barely open, a mild look. His wide-eyed, open-mouthed 'hurting' face (cam as seen at 18.60-18.70) or the shock at 1.6-2.5 would sell the hug in frame 1.",
+  "1.00-3.28: 2.3 s of Jason clutching his head by the barn with no giant on screen. Keep about 0.6 s of 'Oh, shit', then get to 'What the hell?' and the brute (about 4.0) sooner."
+ ],
+ "pass": false}

@@ -1,0 +1,63 @@
+{
+ "gta6-cap-001": {
+  "subject": [
+   "beach",
+   "protagonist"
+  ],
+  "framing": "wide",
+  "follow": false,
+  "tod": "day",
+  "desc": "SYNTHETIC: Jason walking Ocean Drive toward the Art Deco hotels, game sound",
+  "has_logo": false,
+  "has_title_card": false,
+  "has_hud": true,
+  "has_subtitles": false,
+  "usable": true,
+  "hero": 1
+ },
+ "gta6-cap-002": {
+  "subject": [
+   "beach"
+  ],
+  "framing": "wide",
+  "follow": false,
+  "tod": "day",
+  "desc": "SYNTHETIC: Jason on the sand by the lifeguard tower",
+  "has_logo": false,
+  "has_title_card": false,
+  "has_hud": true,
+  "has_subtitles": false,
+  "usable": true,
+  "hero": 0
+ },
+ "gta6-cap-003": {
+  "subject": [
+   "crowd"
+  ],
+  "framing": "wide",
+  "follow": false,
+  "tod": "day",
+  "desc": "SYNTHETIC: a sidewalk cafe on the strip, people talking",
+  "has_logo": false,
+  "has_title_card": false,
+  "has_hud": true,
+  "has_subtitles": false,
+  "usable": true,
+  "hero": 0
+ },
+ "gta6-cap-004": {
+  "subject": [
+   "city-night"
+  ],
+  "framing": "wide",
+  "follow": false,
+  "tod": "night",
+  "desc": "SYNTHETIC: the strip at night from the sidewalk",
+  "has_logo": false,
+  "has_title_card": false,
+  "has_hud": true,
+  "has_subtitles": false,
+  "usable": true,
+  "hero": 0
+ }
+}

@@ -1,0 +1,9 @@
+{"score": 7,
+ "subscores": {"hook": 8, "story_pacing": 8, "graphics": 7, "captions": 8, "layout_footage": 7, "audio": 8},
+ "defects": [],
+ "top_fixes": [
+  "18.90-20.10 taser beat: the r12 punch-in, jitter and contrast barely changed it. It still reads as a milky blown grade. In the gameplay band the 10th-percentile luma is 96-115 of 255 (r11: 104-112) and mean saturation is about 10 (r11: about 7), so there are still no blacks. Stretch the levels hard (map about 100 to about 20 and about 170 to about 235) so Trevor and the scooter separate from the road, or keep the bleach to 3-4 frames on the 18.90 hit and return to the normal grade.",
+  "25.10-25.70: Speed's head leaves the top of the cam crop as he jumps up (head out of frame at 25.30-25.40, f759-f762). This is the biggest real reaction in the video. Widen the crop or track it up about 150 px for this half-second.",
+  "9.7-11.5 lull: the gameplay is almost static while Speed talks, so trim 0.5-0.8 s. Also clear BRUH at about 21.45 instead of 21.73 so it doesn't sit over the cop's 'one, two' (21.48-21.74)."
+ ],
+ "pass": false}

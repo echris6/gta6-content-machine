@@ -1,0 +1,531 @@
+{
+ "id": "speed-giant",
+ "brief": "IShowSpeed, playing GTA 6 on stream, watches a giant red brute NPC smash through a barn wall and fight the police, then walks up to the wounded giant, hugs it, and gets launched across the yard when it leaps away.",
+ "fps": 30,
+ "work": "se",
+ "out": "se/out.mp4",
+ "sources": {
+  "clip": {
+   "file": "src/clip.mp4",
+   "transcript": "src/clip.scribe.json"
+  }
+ },
+ "dossiers": {
+  "clip": "dossier/clip/dossier.json"
+ },
+ "layout": {
+  "kind": "stacked",
+  "seam": 664,
+  "cam": [
+   4,
+   466,
+   380,
+   232
+  ],
+  "cam_focus": [
+   0.42,
+   0.4
+  ],
+  "game": {
+   "clip": [
+    534,
+    90,
+    850,
+    990
+   ]
+  }
+ },
+ "effects_ok": {
+  "clip": [
+   [
+    6.9,
+    "dust cloud of the brute smashing through the barn wall"
+   ],
+   [
+    97.533,
+    "the game's own warm bloom on the hug camera"
+   ],
+   [
+    101.533,
+    "the game's red hurt vignette while the brute squeezes him"
+   ],
+   [
+    103.533,
+    "the game's red hurt vignette while the brute squeezes him"
+   ],
+   [
+    116.7,
+    "the game's knockdown hurt flash as he is launched"
+   ]
+  ]
+ },
+ "story": {
+  "template": "wholesome turn",
+  "beats": [
+   {
+    "beat": "cold open",
+    "segs": [
+     "E0"
+    ],
+    "feel": "intrigue: the hug first, then rewind"
+   },
+   {
+    "beat": "the monster",
+    "segs": [
+     "E1",
+     "E1a",
+     "E1b"
+    ],
+    "feel": "shock: a giant bursts out of the barn"
+   },
+   {
+    "beat": "the rampage",
+    "segs": [
+     "E2",
+     "E2b",
+     "E2c"
+    ],
+    "feel": "danger: it wrecks the cops, an explosion"
+   },
+   {
+    "beat": "time skip",
+    "segs": [
+     "FZ"
+    ],
+    "feel": "hinge: the fight is over"
+   },
+   {
+    "beat": "the wounded giant",
+    "segs": [
+     "E3",
+     "E3c"
+    ],
+    "feel": "pity: the monster is slumped and hurt"
+   },
+   {
+    "beat": "the hug",
+    "segs": [
+     "E4",
+     "E4b"
+    ],
+    "feel": "tenderness that turns to pain"
+   },
+   {
+    "beat": "the launch",
+    "segs": [
+     "E5"
+    ],
+    "feel": "doom: the giant leaps away and flattens him"
+   },
+   {
+    "beat": "punchline",
+    "segs": [
+     "E6",
+     "FZ2"
+    ],
+    "feel": "deadpan disbelief: Speed's own cut-off 'WHAT THE-' as he lands"
+   }
+  ]
+ },
+ "events": {
+  "BOOM": "E2c+0.67"
+ },
+ "segments": [
+  {
+   "id": "E0",
+   "src": "clip",
+   "kind": "cold",
+   "in": 104.2,
+   "game_in": 99.85,
+   "frames": 21,
+   "rewind_frames": 9,
+   "fx": [
+    {
+     "do": "fix",
+     "auto": true,
+     "band": "game",
+     "effect": 98.133
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "src": "clip",
+   "in": 7.8,
+   "out": 9.03
+  },
+  {
+   "id": "E1a",
+   "src": "clip",
+   "in": 9.95,
+   "out": 11.12
+  },
+  {
+   "id": "E1b",
+   "src": "clip",
+   "in": 13.42,
+   "out": 14.86,
+   "game_in": 12.2,
+   "fx": [
+    {
+     "do": "punch",
+     "band": "cam",
+     "at": 0.4,
+     "amt": 0.15,
+     "dur": 0.08,
+     "fy": 0.38
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "src": "clip",
+   "in": 37.3,
+   "out": 39.22
+  },
+  {
+   "id": "E2b",
+   "src": "clip",
+   "in": 41.98,
+   "out": 43.12
+  },
+  {
+   "id": "E2c",
+   "src": "clip",
+   "in": 43.95,
+   "out": 45.44,
+   "fx": [
+    {
+     "do": "jolt",
+     "band": "game",
+     "at": 0.67,
+     "amt": 0.08,
+     "k": 4.5,
+     "shake": 7,
+     "flash": 0.12
+    }
+   ]
+  },
+  {
+   "id": "FZ",
+   "src": "clip",
+   "kind": "hold",
+   "at": 45.4,
+   "frames": 33
+  },
+  {
+   "id": "E3",
+   "src": "clip",
+   "in": 72.22,
+   "out": 74.15,
+   "fx": [
+    {
+     "do": "grade",
+     "band": "both",
+     "look": "warm"
+    },
+    {
+     "do": "push",
+     "band": "cam",
+     "rate": 0.025,
+     "fy": 0.38
+    },
+    {
+     "do": "push",
+     "band": "game",
+     "rate": 0.018
+    }
+   ]
+  },
+  {
+   "id": "E3c",
+   "src": "clip",
+   "in": 94.36,
+   "out": 95.22,
+   "fx": [
+    {
+     "do": "grade",
+     "band": "cam",
+     "look": "warm"
+    },
+    {
+     "do": "push",
+     "band": "cam",
+     "z0": 1.05,
+     "rate": 0.025,
+     "fy": 0.38
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "src": "clip",
+   "in": 95.98,
+   "out": 99.8,
+   "fx": [
+    {
+     "do": "fix",
+     "auto": true,
+     "band": "game",
+     "effect": 98.133
+    }
+   ],
+   "game_in": 95.22
+  },
+  {
+   "id": "E4b",
+   "src": "clip",
+   "in": 102.9,
+   "out": 104.06,
+   "fx": [
+    {
+     "do": "punch",
+     "band": "cam",
+     "at": 0.48,
+     "amt": 0.16,
+     "dur": 0.09,
+     "fy": 0.38
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "src": "clip",
+   "kind": "hit",
+   "in": 115.2,
+   "hit": 115.98,
+   "slow_frames": 32,
+   "cam_cuts": [
+    [
+     115.94,
+     17
+    ],
+    [
+     118.3,
+     15
+    ]
+   ],
+   "react_pop": [
+    0.06
+   ],
+   "react_fy": 0.4
+  },
+  {
+   "id": "E6",
+   "src": "clip",
+   "in": 118.8,
+   "out": 119.5,
+   "game_in": 116.5,
+   "fx": [
+    {
+     "do": "jolt",
+     "band": "game",
+     "at": 0.47,
+     "amt": 0.07,
+     "k": 5,
+     "shake": 7,
+     "flash": 0
+    }
+   ]
+  },
+  {
+   "id": "FZ2",
+   "src": "clip",
+   "kind": "hold",
+   "at": 119.48,
+   "game_at": 117.18,
+   "frames": 15,
+   "fx": [
+    {
+     "do": "zoom",
+     "band": "cam",
+     "z": 1.18,
+     "fy": 0.4
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "hook_end": 1.66,
+  "replace": [
+   {
+    "segs": [
+     "E6"
+    ],
+    "from": "WHAT",
+    "to": "WHAT THE-"
+   }
+  ],
+  "hot": [
+   "SMASH",
+   "HULK",
+   "BUDDY",
+   "HUG",
+   "BAD",
+   "HURTING"
+  ],
+  "npc": [
+   {
+    "src": "clip",
+    "speakers": [
+     "speaker_1",
+     "speaker_2"
+    ]
+   },
+   {
+    "src": "clip",
+    "src_from": 8.4,
+    "src_to": 8.95
+   }
+  ],
+  "payoff": {
+   "seg": "E6",
+   "word": "WHAT",
+   "ignite": 0.14
+  },
+  "drop": [
+   {
+    "segs": [
+     "E6"
+    ],
+    "words": [
+     "THE"
+    ]
+   }
+  ],
+  "off_caps": [
+   {
+    "seg": "E2c",
+    "word": "DOWN",
+    "max": "FZ"
+   }
+  ]
+ },
+ "components": [
+  {
+   "use": "captions"
+  },
+  {
+   "use": "hook",
+   "line1": "SPEED HUGGED RED",
+   "keyword": "HULK",
+   "trim_start": 0.45,
+   "out": 1.8,
+   "end": 2.2
+  },
+  {
+   "use": "timeskip",
+   "hold": "FZ",
+   "lead": 48,
+   "tail": 18,
+   "from": 0,
+   "to": 27,
+   "caption": "SECONDS LATER"
+  }
+ ],
+ "finish": [
+  {
+   "do": "punch",
+   "at": "FZ2",
+   "amt": 0.06,
+   "dur": 0.2
+  }
+ ],
+ "audio": {
+  "sfx": [
+   [
+    "boom",
+    "0",
+    0.55
+   ],
+   [
+    "whoosh",
+    "0",
+    0.45
+   ],
+   [
+    "ding",
+    "0.47",
+    0.4
+   ],
+   [
+    "rewind",
+    "E1-0.5",
+    0.7
+   ],
+   [
+    "boom",
+    "BOOM-0.02",
+    0.7
+   ],
+   [
+    "whoosh",
+    "FZ-0.05",
+    0.4
+   ],
+   [
+    "tick",
+    "FZ+0.02",
+    0.85
+   ],
+   [
+    "ding",
+    "FZ+0.30",
+    0.42
+   ],
+   [
+    "slowmo",
+    "hit-0.04",
+    0.65
+   ],
+   [
+    "impact",
+    "hit",
+    0.9
+   ],
+   [
+    "ding",
+    "payoff",
+    0.32
+   ],
+   [
+    "body_fall",
+    "E6+0.47",
+    0.75
+   ],
+   [
+    "scratch",
+    "FZ2-0.05",
+    0.42
+   ]
+  ],
+  "stem": -18.0,
+  "music": [
+   {
+    "cue": "tension",
+    "from": "E1",
+    "to": "FZ-0.04",
+    "fin": 0.05,
+    "fout": 0.08
+   },
+   {
+    "cue": "emotional",
+    "from": "E3",
+    "to": "E4b.end+0.2",
+    "fin": 0.3,
+    "fout": 0.3,
+    "offset": 6.4,
+    "trim": 4.0
+   },
+   {
+    "cue": "busted",
+    "from": "hit",
+    "to": "E6+0.02",
+    "fin": 0.05,
+    "fout": 0.12,
+    "offset": 3.5,
+    "trim": -3.5
+   }
+  ]
+ }
+}

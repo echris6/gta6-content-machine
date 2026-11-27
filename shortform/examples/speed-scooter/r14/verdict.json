@@ -1,0 +1,8 @@
+{"score": 8, "subscores": {"hook": 8, "story_pacing": 8, "graphics": 8, "captions": 8, "layout_footage": 7, "audio": 8},
+ "defects": [],
+ "top_fixes": [
+  "26.73-27.0: the punchline B-roll is pre-arrest riding footage in full colour, so for a beat it can read as 'he got away'. Mark it as a callback (a quick rewind whoosh, or a short desaturated or replay treatment that fades back to colour by 'SLOW.' at 28.27).",
+  "12.67-13.67: the 10 SECONDS LATER card blurs Speed's face for a full 1.0 s. Keep the cam sharp, or blur it for 0.4 s or less, so his face is never lost on the comic hinge.",
+  "18.37-19.70: the taser band is now neutral (U/V about 127/128), but it is still bleached and soft, with a red-cyan fringe on the lane lines. Halve the RGB split and the jitter. Nitpick: 23.84-24.34, the heard 'no.' has no caption."
+ ],
+ "pass": true}

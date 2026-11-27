@@ -1,0 +1,31 @@
+{"_about": "SYNTHETIC sample for research/ideas.py --dry. Made-up titles, channels and numbers in the real shapes the scrapers return. Not real data.",
+ "youtube": [
+  {"id": "SYN00000001", "title": "GTA 6 vs GTA 5: Every Difference Side by Side", "channel": "Synthetic Channel A", "view_count": 2400000, "duration": 1260, "band": "long", "query": "GTA 6 vs GTA 5"},
+  {"id": "SYN00000002", "title": "GTA 6 Is Basically Red Dead 2 in a City", "channel": "Synthetic Channel B", "view_count": 910000, "duration": 840, "band": "medium", "query": "GTA 6 vs Red Dead Redemption 2"},
+  {"id": "SYN00000003", "title": "Every Real Florida Location in GTA 6 Compared", "channel": "Synthetic Channel C", "view_count": 1700000, "duration": 1020, "band": "medium", "query": "GTA 6 Vice City real life"},
+  {"id": "SYN00000004", "title": "GTA 6 Map vs Real Florida (Side by Side)", "channel": "Synthetic Channel D", "view_count": 650000, "duration": 600, "band": "medium", "query": "GTA 6 map"},
+  {"id": "SYN00000005", "title": "GTA 6 Map Size Compared to GTA 5", "channel": "Synthetic Channel A", "view_count": 380000, "duration": 720, "band": "medium", "query": "GTA 6 map"},
+  {"id": "SYN00000006", "title": "50 GTA 6 Details You Missed", "channel": "Synthetic Channel E", "view_count": 120000, "duration": 1500, "band": "long", "query": "GTA 6 details you missed"},
+  {"id": "SYN00000007", "title": "GTA 6 Trailer Breakdown: Every Secret", "channel": "Synthetic Channel E", "view_count": 95000, "duration": 1100, "band": "medium", "query": "GTA 6 trailer breakdown"},
+  {"id": "SYN00000008", "title": "Why GTA 6 Police Are Smarter Than GTA 5", "channel": "Synthetic Channel B", "view_count": 520000, "duration": 780, "band": "medium", "query": "GTA 6 vs GTA 5"},
+  {"id": "SYN00000009", "title": "GTA 6 Everything We Know", "channel": "Synthetic Channel F", "view_count": 60000, "duration": 1300, "band": "long", "query": "GTA 6 everything we know"},
+  {"id": "SYN00000010", "title": "Is Vice City Really Miami? GTA 6 vs Real Life", "channel": "Synthetic Channel F", "view_count": 840000, "duration": 660, "band": "medium", "query": "GTA 6 Vice City real life"},
+  {"id": "SYN00000011", "title": "GTA 6 Map Leak vs Real Florida", "channel": "Synthetic Channel D", "view_count": 90000, "duration": 540, "band": "medium", "query": "GTA 6 map"},
+  {"id": "SYN00000012", "title": "GTA 6 Trailer 2 Breakdown", "channel": "Synthetic Channel C", "view_count": 140000, "duration": 960, "band": "medium", "query": "GTA 6 trailer breakdown"}
+ ],
+ "x": [
+  {"text": "GTA 6 is just Red Dead 2 with cars and nobody wants to admit it", "likeCount": 41000, "viewCount": 3100000, "url": "https://example.invalid/x/1"},
+  {"text": "Is the GTA 6 map actually smaller than GTA 5? Side by side", "likeCount": 22000, "viewCount": 1800000, "url": "https://example.invalid/x/2"},
+  {"text": "Vice City vs real Miami, this is insane", "likeCount": 30500, "viewCount": 2500000, "url": "https://example.invalid/x/3"},
+  {"text": "Why do GTA 6 police feel like Red Dead lawmen?", "likeCount": 9000, "viewCount": 600000, "url": "https://example.invalid/x/4"}
+ ],
+ "reddit": [
+  {"title": "Is GTA 6 more Red Dead 2 than GTA 5?", "score": 8400, "num_comments": 1900, "subreddit": "GTA6", "permalink": "https://example.invalid/r/1"},
+  {"title": "I matched every GTA 6 location to real Florida", "score": 12100, "num_comments": 800, "subreddit": "GTA6", "permalink": "https://example.invalid/r/2"},
+  {"title": "How big is the GTA 6 map compared to GTA 5?", "score": 5300, "num_comments": 2400, "subreddit": "GTA", "permalink": "https://example.invalid/r/3"}
+ ],
+ "official": [
+  {"title": "Grand Theft Auto VI Trailer 1", "url": "https://www.youtube.com/watch?v=QdBZY2fkU-0", "date": "2023-12-04"},
+  {"title": "Grand Theft Auto VI Trailer 2", "url": "https://www.youtube.com/watch?v=VQRLujxTm3c", "date": "2025-05-06"}
+ ]
+}

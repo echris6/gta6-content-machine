@@ -1,0 +1,10 @@
+18:19:39 director done (start 18:11:33)
+18:21:11 r1 build+evidence 91s
+18:23:22 r01 staged; specialists start
+18:37:47 fixer done
+18:39:20 r2 build+evidence 35s
+18:39:20 r02 staged; judge start
+18:49:35 r02 fixer done
+18:50:20 r3 build+evidence 45s
+18:50:20 r03 staged; judge start
+18:54:52 r03 PASS 8/10

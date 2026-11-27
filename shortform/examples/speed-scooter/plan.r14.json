@@ -1,0 +1,92 @@
+{
+  "id": "speed-scooter",
+  "fps": 30,
+  "work": "se",
+  "out": "se/out.mp4",
+  "sources": {
+    "steal": {"file": "src/steal.mp4", "transcript": "src/steal.scribe.json"},
+    "arrest": {"file": "src/arrest.mp4", "transcript": "src/arrest.scribe.json"}
+  },
+  "assets": {"sfx": "sfx", "music": "music"},
+  "layout": {"kind": "stacked", "seam": 664, "cam": [8, 468, 378, 232],
+             "game": {"steal": [533, 88, 852, 992], "arrest": [558, 88, 852, 992]}},
+  "story": {
+    "template": "crime-and-punishment",
+    "beats": [
+      {"beat": "cold open", "segs": ["E0"], "feel": "shock: the payoff first, then rewind"},
+      {"beat": "the theft", "segs": ["E1", "E2"], "feel": "mischief, then a jolt at the fall"},
+      {"beat": "the guilt", "segs": ["E3", "E3b", "E4"], "feel": "drained, quiet regret"},
+      {"beat": "time skip", "segs": ["FZ"], "feel": "comic hinge: he takes it again"},
+      {"beat": "the cops", "segs": ["E5", "E5b", "E6"], "feel": "danger, chase, the taser"},
+      {"beat": "BUSTED", "segs": ["E8"], "feel": "doom, slow-mo, the real reaction"},
+      {"beat": "punchline", "segs": ["E9", "FZ2"], "feel": "deadpan callback"}
+    ]
+  },
+  "events": {"FALL": "E2+2.95", "TASE": "E6+2.45"},
+  "segments": [
+    {"id": "E0", "src": "arrest", "kind": "cold", "in": 28.55, "game_in": 19.75, "frames": 21, "rewind_frames": 9},
+    {"id": "E1", "src": "steal", "in": 7.05, "out": 10.50},
+    {"id": "E2", "src": "steal", "in": 17.90, "out": 21.95,
+     "fx": [{"do": "jolt", "band": "game", "at": 2.95, "amt": 0.08, "k": 4.5, "shake": 7}]},
+    {"id": "E3", "src": "steal", "in": 27.70, "out": 28.80,
+     "fx": [{"do": "grade", "band": "both", "look": "guilt"}, {"do": "push", "band": "cam", "rate": 0.025, "fy": 0.36}, {"do": "push", "band": "game", "rate": 0.018}]},
+    {"id": "E3b", "src": "steal", "in": 30.09, "out": 31.45,
+     "fx": [{"do": "grade", "band": "both", "look": "guilt"}, {"do": "push", "band": "cam", "z0": 1.07, "rate": 0.019231, "fy": 0.36}, {"do": "push", "band": "game", "z0": 1.05, "rate": 0.015385}]},
+    {"id": "E4", "src": "steal", "in": 53.85, "out": 55.45},
+    {"id": "FZ", "src": "steal", "kind": "hold", "at": 55.43, "frames": 33},
+    {"id": "E5", "src": "arrest", "in": 0.00, "out": 0.90,
+     "fx": [{"do": "punch", "band": "cam", "at": 0.08, "amt": 0.17, "dur": 0.1, "fy": 0.38}]},
+    {"id": "E5b", "src": "arrest", "in": 1.98, "out": 4.60},
+    {"id": "E6", "src": "arrest", "in": 11.20, "out": 16.00,
+     "fx": [{"do": "fix", "band": "game", "curve": [[1.12, 0.7], [1.1499, 0.7], [1.15, 1.0], [1.93, 0.8], [2.2, 0.368], [3.12, 0.0]],
+             "contrast": 1.2, "brightness": -0.58, "saturation": 0.15, "cast": {"rr": 0.04, "gg": -0.10, "bb": -0.02}, "frames": 150},
+            {"do": "jitter", "band": "game", "from": 1.2, "to": 2.33, "amp": 0.36, "zoom": 0.05},
+            {"do": "jolt", "band": "game", "at": 2.75, "amt": 0.08, "k": 5, "shake": 7, "flash": 0.24}]},
+    {"id": "E8", "src": "arrest", "kind": "hit", "in": 16.00, "hit": 17.60, "slow_frames": 93,
+     "cam_cuts": [[24.05, 24], [25.40, 69]], "react_pop": [0.06, 0.045], "react_fy": 0.4},
+    {"id": "E9", "src": "arrest", "in": 43.10, "out": 45.20, "game_in": 7.45,
+     "fx": [{"do": "push", "band": "cam", "rate": 0.033333, "until": 1.5, "fy": 0.4}, {"do": "punch", "band": "cam", "at": 1.5, "amt": 0.13, "dur": 0.07, "fy": 0.4}]},
+    {"id": "FZ2", "src": "arrest", "kind": "hold", "at": 45.18, "game_at": 9.52, "frames": 15,
+     "fx": [{"do": "zoom", "band": "cam", "z": 1.18, "fy": 0.4}]}
+  ],
+  "captions": {
+    "hook_end": 1.66,
+    "hot": ["GOSH", "CAR", "BAD", "SORRY", "MOVE", "PINKY", "SHOOT", "4,000", "VOLTS", "SLOW", "THREE", "OFF", "BACK"],
+    "replace": [{"segs": ["E5", "E5b"], "from": "DAMN", "to": "DON'T"}],
+    "drop": [{"segs": ["E6", "E8"], "src_from": 14.8, "src_to": 17.39, "speakers": ["speaker_0"]}],
+    "npc": [{"src": "steal", "speakers": ["speaker_1", "speaker_2"]},
+            {"src": "steal", "src_from": 17.9, "src_to": 18.95},
+            {"src": "arrest", "speakers": ["speaker_0"]},
+            {"segs": ["E5", "E5b"], "word": "DON'T"}],
+    "off_caps": [{"seg": "E8", "max": "hit+0.2"}, {"seg": "E4", "max": "FZ-1f"}, {"seg": "E6", "word": "BRUH", "max": "E6+3.68"}],
+    "payoff": {"seg": "E9", "word": "SLOW", "ignite": 0.14}
+  },
+  "components": [
+    {"use": "captions"},
+    {"use": "hook", "line1": "SPEED STOLE GRANDMA'S", "keyword": "SCOOTER", "trim_start": 0.45, "out": 1.8, "end": 2.2},
+    {"use": "police", "at": "E5", "to": "E6"},
+    {"use": "timeskip", "hold": "FZ", "lead": 48, "tail": 18, "from": 0, "to": 10, "caption": "SECONDS LATER"},
+    {"use": "banner", "at": "E8", "title": "BUSTED", "keep_cam": true}
+  ],
+  "finish": [{"do": "punch", "at": "FZ2", "amt": 0.06, "dur": 0.2}],
+  "audio": {
+    "seg_gain": {"E9": 2.4},
+    "lifts": [{"from": "E2", "to": "E3", "gain": 1.78}, {"from": "E5", "to": "E6", "gain": 1.41}],
+    "sfx": [["boom", "0", 0.55], ["whoosh", "0", 0.45], ["ding", "0.47", 0.40],
+            ["thud", "FALL-0.02", 0.9],
+            ["whoosh", "FZ-0.05", 0.40], ["tick", "FZ+0.02", 0.85], ["ding", "FZ+0.30", 0.42],
+            ["siren", "E5-0.28", 0.32], ["whoosh", "E5-0.2", 0.3],
+            ["zap", "E6+1.17", 0.75], ["thud", "TASE+0.30", 0.7],
+            ["slowmo", "hit-0.04", 0.65], ["impact", "E8+1.86", 1.0],
+            ["ding", "payoff", 0.32], ["scratch", "FZ2-0.05", 0.42], ["rewind", "E1-0.5", 0.7]],
+    "stem": -18.0,
+    "music": [
+      {"cue": "busted", "from": "0", "to": "E1-0.05", "fin": 0.02, "fout": 0.35, "offset": 3.6},
+      {"cue": "sneaky", "from": "E1", "to": "FALL", "fin": 0.02, "fout": 0.06},
+      {"cue": "sad", "from": "FALL+0.08", "to": "E4+0.35", "fin": 0.45, "fout": 0.8, "trim": -1.5},
+      {"cue": "chase", "from": "E5", "to": "hit-0.02", "fin": 0.05, "fout": 0.03},
+      {"cue": "busted", "from": "hit", "to": "E9+0.2", "fin": 0.05, "fout": 0.25, "offset": 1.9, "trim": 3.0},
+      {"cue": "sneaky", "from": "E9+0.05", "to": "FZ2-0.04", "fin": 0.08, "fout": 0.03, "trim": 3.0}
+    ]
+  }
+}

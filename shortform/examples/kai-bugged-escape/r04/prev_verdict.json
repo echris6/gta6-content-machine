@@ -1,0 +1,8 @@
+{"score": 7, "subscores": {"hook": 7, "story_pacing": 7, "graphics": 7, "captions": 8, "layout_footage": 7, "audio": 7},
+ "defects": [],
+ "top_fixes": [
+  "17.3-18.6: the payoff is still murky. The fix stopped at the E5a cut. E4b's tail (17.3-17.77) is untouched: game-band YAVG 158-190, YLOW up to 130, YHIGH 231. It then steps hard to 155 on the 17.77 cut, which is a near-continuous shot, so it reads as a grade pop and a dark top-corner vignette appears with it. E5b's first frames (18.37-18.6) are flat sage-grey (YLOW 106-113, YHIGH 151-163) and Lucia is a small blob. Ramp the E5a correction back over E4b's last ~0.5 s, and either add contrast to E5b's head or trim it so the surfacing starts on the 18.7+ stroke frames.",
+  "19.10-21.4: the punchline still has no air. The music stem stops at 19.10, but below 120 Hz the level drops only ~4 dB (E5b -21.8, E6 -25.5 dB). Between words, 300 Hz-3 kHz stays at -23 dB (cutscene score and water), so overall RMS falls just 2-3 dB (LRA 1.8). The goofy bed then enters under Lucia's answer at 19.97. The Short's own transcript no longer picks out 'at the time': it merges into 'idea.' (20.92-21.36) with Kai's talk-over right behind it. Keep the bed out until 'time.' lands (~21.17) or hit it on the freeze at 21.4, and pull E6's game bed down where you can.",
+  "5.13-8.47 and 0-1.07: the fall plays twice, and the second pass is 3.3 s of the same faceplant plus 'get up, get up' (6.6-8.4) before the cop arrives. Trim ~1 s of E1c. Open the hook on a stronger Kai reaction: at 0-1.0 he is near-neutral, and the faceplant (legs-up, RGB fringe baked in at 5.6-6.6) smears at phone size."
+ ],
+ "pass": false}

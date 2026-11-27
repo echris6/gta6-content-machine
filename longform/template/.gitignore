@@ -1,0 +1,15 @@
+assets/footage/
+assets/vo/**/*.mp3
+assets/music/*.mp3
+assets/sfx/*.wav
+assets/stills/*.jpg
+renders/
+rounds/*/film.mp4
+rounds/*/evidence/
+build/proj/
+build/*.wav
+build/stems*/
+build/*_lufs.json
+build/cropcache.json
+build/scenes.json
+__pycache__/

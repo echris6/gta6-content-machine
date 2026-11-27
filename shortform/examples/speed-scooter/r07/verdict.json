@@ -1,0 +1,8 @@
+{"score": 7, "subscores": {"hook": 8, "story_pacing": 7, "graphics": 8, "captions": 8, "layout_footage": 7, "audio": 8},
+ "defects": [],
+ "top_fixes": [
+  "Get to the cops sooner: they first appear at 17.1 s, past the halfway point. Cut the repeated 'Bro, give me that car' (4.5-5.9, the same line already said at 1.15-2.0), trim the wordless struggle (8.5-10.6) to about 1 s, and drop 'Hands where I can-' (18.0-19.0).",
+  "Reframe the gameplay crop so the player and scooter sit higher in the panel (about y 950-1300). In the hook (0-1.0), the cop stand-off (17.1-21.4) and the ending (31.2-33.8), the subject sits in the bottom 380 px under the platform UI, and the caption band (y 1340-1500) lands on the player's body.",
+  "26.13-27.57: the captions show the cop's 'COUNT OF THREE. ONE-', but what you actually hear is Speed's loud, uncaptioned 'Oh my gosh' (source 15.5-16.6). Caption Speed in white, or duck him under the cop's line. Also fix the end: the last 9 frames (33.50-33.80) are a frozen picture while the 'slow' stutter keeps playing over Speed's still mouth."
+ ],
+ "pass": false}

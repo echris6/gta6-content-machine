@@ -1,0 +1,35 @@
+# keys
+.env
+.env.*
+!.env.example
+
+# media you download or render (never commit game footage, captures or licensed audio)
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.m4a
+*.wav
+*.mp3
+
+shortform/inbox/
+shortform/edits/
+films/
+research/out/
+research/cache/
+footage/library/
+
+**/renders/
+
+# tooling
+node_modules/
+.hyperframes/
+__pycache__/
+*.pyc
+.DS_Store
+*.bak*
+
+# outputs
+research/out/
+footage/library/
+films/

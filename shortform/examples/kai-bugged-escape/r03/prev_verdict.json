@@ -1,0 +1,8 @@
+{"score": 7, "subscores": {"hook": 7, "story_pacing": 7, "graphics": 7, "captions": 8, "layout_footage": 6, "audio": 7},
+ "defects": [],
+ "top_fixes": [
+  "17.1-19.03: the escape payoff is still a milky wash. Gameplay YAVG is 185-206 and YLOW never drops below ~125 (measured). E5a (17.7-18.3) got no correction at all: output 193-206 vs source 192-201. Grade E5a too and crush E5b's blacks so Lucia and the bridge read at phone size, or trim E5a and reach the surface shot sooner.",
+  "19.03-19.9: E6 still shows the cutscene letterbox, a 13-42 px black bar under the seam (rows 661-702 at 19.5). Give E6 the same game-band zoom E8 got.",
+  "0-1.0 and 5.07-6.0: the green-cast RGB-split fall treatment is heavy and template-grade, and the faceplant smears at phone size. Ease it off. Add a readable rewind cue at the 1.0 hard cut from the daylight faceplant to the dark ladder shot. Make the music drop under 'You went swimming?' audible: 19.03-19.9 sits only ~1-2 dB under the bed (LRA 1.8)."
+ ],
+ "pass": false}

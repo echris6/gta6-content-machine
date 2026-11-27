@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""GTA 6 Content Machine — one entry point for both flows.
+
+    ./machine setup                      add your API keys to .env and check they work
+    ./machine doctor                     check python, ffmpeg filters, node/HyperFrames, pip deps, keys
+
+    ./machine short --window week        SHORT FORM: find viral GTA 6 clips posted in the window, ranked
+    ./machine short --window week --pick 3      download clip #3 into shortform/inbox/
+    ./machine short make <clip.mp4>      turn a clip into a 9:16 Short (perceive → plan → build → lint → evidence)
+
+    ./machine long ideas                 LONG FORM: research the niche and propose video ideas
+    ./machine long pick <idea-id>        scaffold films/<slug>/ from the picked idea
+    ./machine long status <slug>         which of the 12 stages a film has finished
+
+    ./machine components [search words]  list or search the 126-component library (components/ submodule)
+    ./machine components setup <dir>     copy the shared fonts + kit into a component so it renders
+
+Every subcommand forwards extra flags to the script it wraps (run it with --help to see them).
+The scripts work without this wrapper too; the docs give the direct commands.
+"""
+import getpass, json, os, re, shutil, subprocess, sys, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+PY = sys.executable
+
+ENTRY = {
+    "viral":     ROOT / "research/viral.py",
+    "new_short": ROOT / "shortform/new_short.py",
+    "ideas":     ROOT / "research/ideas.py",
+    "new_film":  ROOT / "longform/new_film.py",
+}
+STAGES = [  # long-form stages and the file that proves each one is done (relative to films/<slug>/)
+    ("1 idea",          "IDEA.json"),
+    ("2 brief",         "BRIEF.md"),
+    ("3 facts",         "FACTS.md"),
+    ("4 script",        "SCRIPT.md"),
+    ("5 voice",         "assets/vo"),
+    ("6 footage",       "assets/footage"),
+    ("7 edit list",     "build/edit.py"),
+    ("8 dry gates",     "build/plan.json"),
+    ("9 render",        "renders"),
+    ("10 mix + levels", "build/levels.md"),
+    ("11 master",       "rounds"),
+    ("12 gauntlet",     "rounds/*/verdict.json"),
+]
+
+
+def run(script, args):
+    if not script.exists():
+        sys.exit(f"{script.relative_to(ROOT)} is missing from this checkout.")
+    sys.exit(subprocess.call([PY, str(script), *args], cwd=ROOT))
+
+
+# ---------------------------------------------------------------- setup / doctor
+def _read_env():
+    env = {}
+    f = ROOT / ".env"
+    if f.exists():
+        for line in f.read_text().splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                env[k.strip()] = v.strip().strip('"').strip("'")
+    return env
+
+
+def _write_env(updates):
+    f = ROOT / ".env"
+    if not f.exists():
+        shutil.copy(ROOT / ".env.example", f)
+    lines = f.read_text().splitlines()
+    for k, v in updates.items():
+        for i, line in enumerate(lines):
+            if line.startswith(k + "="):
+                lines[i] = f"{k}={v}"
+                break
+        else:
+            lines.append(f"{k}={v}")
+    f.write_text("\n".join(lines) + "\n")
+    os.chmod(f, 0o600)
+
+
+def _check(url, header, value):
+    try:
+        req = urllib.request.Request(url, headers={header: value, "User-Agent": "gta6-content-machine"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return True, json.load(r)
+    except Exception as e:  # never echo the key
+        return False, str(e).split(":")[0]
+
+
+def check_apify(tok):
+    ok, data = _check("https://api.apify.com/v2/users/me", "Authorization", f"Bearer {tok}")
+    if ok:
+        d = data.get("data", {})
+        return True, f"Apify OK (plan: {d.get('plan', {}).get('id', '?')})"
+    return False, f"Apify rejected the token ({data})"
+
+
+def check_eleven(tok):
+    ok, data = _check("https://api.elevenlabs.io/v1/user/subscription", "xi-api-key", tok)
+    if ok:
+        used, lim = data.get("character_count", 0), data.get("character_limit", 0)
+        return True, f"ElevenLabs OK (tier: {data.get('tier', '?')}, characters used {used:,} of {lim:,})"
+    return False, f"ElevenLabs rejected the key ({data})"
+
+
+def setup(_args):
+    print("GTA 6 Content Machine setup. Keys are saved to .env (gitignored, chmod 600) and never printed.\n")
+    env = _read_env()
+    updates = {}
+    for name, why, checker in (
+        ("APIFY_TOKEN", "scraping X/TikTok/YouTube + YouTube media downloads", check_apify),
+        ("ELEVENLABS_API_KEY", "voice-over, Scribe transcripts, SFX/music", check_eleven),
+    ):
+        have = bool(env.get(name))
+        prompt = f"{name} ({why}){' [Enter keeps the saved one]' if have else ''}: "
+        val = getpass.getpass(prompt).strip() or env.get(name, "")
+        if not val:
+            print(f"  skipped {name}: the flows that need it will stop and tell you.")
+            continue
+        ok, msg = checker(val)
+        print(("  ✓ " if ok else "  ✗ ") + msg)
+        updates[name] = val
+    _write_env(updates)
+    print("\nSaved. Next: ./machine doctor")
+
+
+def doctor(_args):
+    rows = []
+    def row(ok, what, note=""):
+        rows.append(("✓" if ok else "✗", what, note))
+
+    row(sys.version_info >= (3, 9), f"python {sys.version.split()[0]}", "3.9+ needed")
+    ff = shutil.which("ffmpeg")
+    row(bool(ff), "ffmpeg", ff or "install: brew install ffmpeg")
+    if ff:
+        filt = subprocess.run([ff, "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+        for f in ("minterpolate", "zoompan", "ebur128", "sidechaincompress", "loudnorm", "acompressor"):
+            row(re.search(rf"\s{f}\s", filt) is not None, f"  ffmpeg filter {f}")
+    node = shutil.which("node")
+    row(bool(node), "node", subprocess.run([node, "-v"], capture_output=True, text=True).stdout.strip() if node else "install Node 20+")
+    row(bool(shutil.which("npx")), "npx (runs hyperframes@0.9.72 on demand)")
+    for mod, pip in (("numpy", "numpy"), ("cv2", "opencv-python"), ("PIL", "pillow")):
+        try:
+            __import__(mod); row(True, f"python module {mod}")
+        except ImportError:
+            row(False, f"python module {mod}", f"pip install {pip} (see requirements.txt)")
+    env = _read_env()
+    for k, need in (("APIFY_TOKEN", "required"), ("ELEVENLABS_API_KEY", "required"), ("REPLICATE_API_TOKEN", "optional")):
+        row(bool(env.get(k)) or need == "optional", f"key {k}", "set" if env.get(k) else f"missing ({need}): ./machine setup")
+    for e, p in ENTRY.items():
+        row(p.exists(), f"entry {p.relative_to(ROOT)}")
+    w = max(len(r[1]) for r in rows)
+    for s, what, note in rows:
+        print(f" {s}  {what.ljust(w)}  {note}")
+    bad = [r for r in rows if r[0] == "✗"]
+    print(f"\n{len(rows) - len(bad)}/{len(rows)} checks pass." + ("" if not bad else " Fix the ✗ rows above."))
+
+
+# ---------------------------------------------------------------- flows
+def short(args):
+    if args[:1] == ["make"]:
+        run(ENTRY["new_short"], args[1:])
+    run(ENTRY["viral"], args)
+
+
+def long(args):
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__); return
+    cmd, rest = args[0], args[1:]
+    if cmd == "ideas":
+        run(ENTRY["ideas"], rest)
+    if cmd == "pick":
+        run(ENTRY["new_film"], rest)
+    if cmd == "status":
+        if not rest:
+            sys.exit("usage: ./machine long status <slug>")
+        film = ROOT / "films" / rest[0]
+        if not film.exists():
+            sys.exit(f"no film at films/{rest[0]}")
+        for name, marker in STAGES:
+            done = any(film.glob(marker)) if "*" in marker else (film / marker).exists() and (
+                not (film / marker).is_dir() or any((film / marker).iterdir()))
+            if done and marker.endswith(".md") and "DRAFT" in (film / marker).read_text()[:400]:
+                done = False  # new_film.py writes a DRAFT brief; it counts once the agent finishes it
+            print(f" {'✓' if done else '·'}  {name.ljust(16)} {marker}")
+        return
+    sys.exit(f"unknown: long {cmd}  (ideas | pick | status)")
+
+
+def components(args):
+    lib = ROOT / "components"
+    idx = lib / "components.json"
+    if not idx.exists():
+        sys.exit("The component library is a git submodule. Run: git submodule update --init")
+    if args[:1] == ["setup"]:  # put the shared fonts + kit into one component so it renders
+        if len(args) < 2:
+            sys.exit("usage: ./machine components setup <components/NN-slug/long-form | shorts/NN-slug>")
+        sys.exit(subprocess.call(["./setup.sh", args[1]], cwd=lib))
+    d = json.loads(idx.read_text())
+    words = [w.lower() for w in args]
+    n = 0
+    for lib_name, items in (("long-form (16:9 + 9:16)", d["components"]), ("Shorts-only (9:16)", d["shorts"])):
+        hits = [c for c in items if all(w in json.dumps(c).lower() for w in words)]
+        if not hits:
+            continue
+        print(f"\n{lib_name}: {len(hits)}")
+        for c in hits:
+            n += 1
+            print(f"  {c['dir']:<34} {c['name']:<26} {c['group']:<24} {c['job'][:70]}")
+    if not n:
+        print("no component matches " + " ".join(args))
+    else:
+        print("\nRender one: ./machine components setup <dir>  then  cd components/<dir> && npx --yes hyperframes@0.9.72 render . -o out.mp4")
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "help"):
+        print(__doc__); return
+    cmd, args = sys.argv[1], sys.argv[2:]
+    fn = {"setup": setup, "doctor": doctor, "short": short, "long": long, "components": components}.get(cmd)
+    if not fn:
+        sys.exit(f"unknown command {cmd!r}. Run ./machine --help")
+    fn(args)
+
+
+if __name__ == "__main__":
+    main()

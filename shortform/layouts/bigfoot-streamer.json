@@ -1,0 +1,54 @@
+{
+ "streamer": "bigfoot-streamer",
+ "frame": [
+  1920,
+  1080
+ ],
+ "cam": {
+  "window": [
+   0,
+   479,
+   345,
+   262
+  ],
+  "rect": [
+   4,
+   482,
+   338,
+   256
+  ]
+ },
+ "overlays": [
+  {
+   "kind": "text_bar",
+   "rect": [
+    32,
+    32,
+    161,
+    22
+   ]
+  },
+  {
+   "kind": "overlay",
+   "rect": [
+    8,
+    748,
+    143,
+    97
+   ]
+  },
+  {
+   "kind": "hud_corner",
+   "rect": [
+    1484,
+    909,
+    383,
+    115
+   ]
+  }
+ ],
+ "clips": [
+  "clip.mp4"
+ ],
+ "updated": "2026-11-19 18:09:30"
+}

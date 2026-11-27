@@ -1,0 +1,10 @@
+# Viral-clip searches for research/viral.py. One per line; lines starting with # are comments.
+# Plain line  -> X:       "<line> filter:videos min_faves:<window floor> since:<date> -filter:replies"
+#                TikTok:  a search query
+#                YouTube: a Shorts-band (< 4 min) search filtered to the window's upload date
+# tag:<name>  -> X:       "#<name> filter:videos ..."   TikTok: the hashtag <name>   YouTube: skipped
+GTA 6
+GTA VI
+GTA 6 streamer
+tag:gta6
+tag:gtavi

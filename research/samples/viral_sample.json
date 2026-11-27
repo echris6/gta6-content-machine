@@ -1,0 +1,483 @@
+{
+ "_note": "SYNTHETIC sample for `research/viral.py --dry`. Every id, account, number and text is made up; no real post is quoted. Shapes match each source's raw output: x = Apify apidojo~tweet-scraper items, tiktok = clockworks~tiktok-scraper items, youtube = research/scrapers/yt_meta.py records.",
+ "now": "2026-11-27T12:00:00+00:00",
+ "x": [
+  {
+   "type": "tweet",
+   "id": "9000000000000000001",
+   "url": "https://x.com/sample_streamclips_a/status/9000000000000000001",
+   "text": "SYNTHETIC: streamer tries to rob a gas station in GTA 6 and it goes wrong",
+   "createdAt": "Fri Nov 27 03:00:00 +0000 2026",
+   "likeCount": 41000,
+   "retweetCount": 5200,
+   "replyCount": 1900,
+   "quoteCount": 0,
+   "viewCount": 2900000,
+   "author": {
+    "userName": "sample_streamclips_a",
+    "followers": 410000
+   },
+   "extendedEntities": {
+    "media": [
+     {
+      "type": "video",
+      "original_info": {
+       "width": 1920,
+       "height": 1080
+      },
+      "video_info": {
+       "duration_millis": 47000,
+       "variants": [
+        {
+         "content_type": "application/x-mpegURL",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/pl/playlist.m3u8"
+        },
+        {
+         "bitrate": 832000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/vid/avc1/640x360/sample.mp4"
+        },
+        {
+         "bitrate": 2176000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/vid/avc1/1280x720/sample.mp4"
+        },
+        {
+         "bitrate": 10368000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/vid/avc1/1920x1080/sample.mp4"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "tweet",
+   "id": "9000000000000000002",
+   "url": "https://x.com/sample_reposter_b/status/9000000000000000002",
+   "text": "SYNTHETIC: this is insane (via @sample_streamclips_a) follow for more",
+   "createdAt": "Fri Nov 27 06:00:00 +0000 2026",
+   "likeCount": 18000,
+   "retweetCount": 2600,
+   "replyCount": 700,
+   "quoteCount": 0,
+   "viewCount": 1500000,
+   "author": {
+    "userName": "sample_reposter_b",
+    "followers": 2100000
+   },
+   "extendedEntities": {
+    "media": [
+     {
+      "type": "video",
+      "original_info": {
+       "width": 1920,
+       "height": 1080
+      },
+      "video_info": {
+       "duration_millis": 47000,
+       "variants": [
+        {
+         "content_type": "application/x-mpegURL",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/pl/playlist.m3u8"
+        },
+        {
+         "bitrate": 832000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/vid/avc1/640x360/sample.mp4"
+        },
+        {
+         "bitrate": 2176000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/vid/avc1/1280x720/sample.mp4"
+        },
+        {
+         "bitrate": 10368000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000001/pu/vid/avc1/1920x1080/sample.mp4"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "tweet",
+   "id": "9000000000000000003",
+   "url": "https://x.com/sample_small_clipper/status/9000000000000000003",
+   "text": "SYNTHETIC: he really thought the cops were gone",
+   "createdAt": "Thu Nov 26 06:00:00 +0000 2026",
+   "likeCount": 9100,
+   "retweetCount": 1300,
+   "replyCount": 420,
+   "quoteCount": 0,
+   "viewCount": 610000,
+   "author": {
+    "userName": "sample_small_clipper",
+    "followers": 8200
+   },
+   "extendedEntities": {
+    "media": [
+     {
+      "type": "video",
+      "original_info": {
+       "width": 1920,
+       "height": 1080
+      },
+      "video_info": {
+       "duration_millis": 33000,
+       "variants": [
+        {
+         "content_type": "application/x-mpegURL",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000003/pu/pl/playlist.m3u8"
+        },
+        {
+         "bitrate": 832000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000003/pu/vid/avc1/640x360/sample.mp4"
+        },
+        {
+         "bitrate": 2176000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000003/pu/vid/avc1/1280x720/sample.mp4"
+        },
+        {
+         "bitrate": 10368000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000003/pu/vid/avc1/1920x1080/sample.mp4"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "tweet",
+   "id": "9000000000000000004",
+   "url": "https://x.com/sample_meme_page/status/9000000000000000004",
+   "text": "SYNTHETIC: GTA 6 NPCs are built different \ud83d\ude2d #gta6 #gtavi #gaming #fyp #viral #funny",
+   "createdAt": "Thu Nov 26 16:00:00 +0000 2026",
+   "likeCount": 52000,
+   "retweetCount": 7100,
+   "replyCount": 2300,
+   "quoteCount": 0,
+   "viewCount": 6100000,
+   "author": {
+    "userName": "sample_meme_page",
+    "followers": 3900000
+   },
+   "extendedEntities": {
+    "media": [
+     {
+      "type": "video",
+      "original_info": {
+       "width": 720,
+       "height": 1280
+      },
+      "video_info": {
+       "duration_millis": 14000,
+       "variants": [
+        {
+         "content_type": "application/x-mpegURL",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000004/pu/pl/playlist.m3u8"
+        },
+        {
+         "bitrate": 632000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000004/pu/vid/avc1/320x568/sample.mp4"
+        },
+        {
+         "bitrate": 2176000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000004/pu/vid/avc1/720x1280/sample.mp4"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "tweet",
+   "id": "9000000000000000005",
+   "url": "https://x.com/sample_streamclips_a/status/9000000000000000005",
+   "text": "SYNTHETIC: chased by a helicopter for ten minutes",
+   "createdAt": "Sat Nov 21 06:00:00 +0000 2026",
+   "likeCount": 12000,
+   "retweetCount": 900,
+   "replyCount": 300,
+   "quoteCount": 0,
+   "viewCount": 800000,
+   "author": {
+    "userName": "sample_streamclips_a",
+    "followers": 410000
+   },
+   "extendedEntities": {
+    "media": [
+     {
+      "type": "video",
+      "original_info": {
+       "width": 1920,
+       "height": 1080
+      },
+      "video_info": {
+       "duration_millis": 62000,
+       "variants": [
+        {
+         "content_type": "application/x-mpegURL",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000005/pu/pl/playlist.m3u8"
+        },
+        {
+         "bitrate": 832000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000005/pu/vid/avc1/640x360/sample.mp4"
+        },
+        {
+         "bitrate": 2176000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000005/pu/vid/avc1/1280x720/sample.mp4"
+        },
+        {
+         "bitrate": 10368000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000005/pu/vid/avc1/1920x1080/sample.mp4"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "tweet",
+   "id": "9000000000000000006",
+   "url": "https://x.com/sample_news_account/status/9000000000000000006",
+   "text": "SYNTHETIC: old clip from last month, outside the week window",
+   "createdAt": "Tue Nov 17 12:00:00 +0000 2026",
+   "likeCount": 88000,
+   "retweetCount": 12000,
+   "replyCount": 5000,
+   "quoteCount": 0,
+   "viewCount": 9800000,
+   "author": {
+    "userName": "sample_news_account",
+    "followers": 950000
+   },
+   "extendedEntities": {
+    "media": [
+     {
+      "type": "video",
+      "original_info": {
+       "width": 1920,
+       "height": 1080
+      },
+      "video_info": {
+       "duration_millis": 29000,
+       "variants": [
+        {
+         "content_type": "application/x-mpegURL",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000006/pu/pl/playlist.m3u8"
+        },
+        {
+         "bitrate": 832000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000006/pu/vid/avc1/640x360/sample.mp4"
+        },
+        {
+         "bitrate": 2176000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000006/pu/vid/avc1/1280x720/sample.mp4"
+        },
+        {
+         "bitrate": 10368000,
+         "content_type": "video/mp4",
+         "url": "https://video.example.invalid/ext_tw_video/8000000000000000006/pu/vid/avc1/1920x1080/sample.mp4"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "tiktok": [
+  {
+   "id": "7400000000000000001",
+   "webVideoUrl": "https://www.tiktok.com/@sample_tt_clipper/video/7400000000000000001",
+   "text": "SYNTHETIC: streamer tries to rob a gas station in GTA 6 and it goes wrong #gta6",
+   "createTime": 1795737600,
+   "playCount": 4200000,
+   "diggCount": 610000,
+   "shareCount": 41000,
+   "commentCount": 9000,
+   "collectCount": 0,
+   "isAd": false,
+   "isSlideshow": false,
+   "authorMeta": {
+    "name": "sample_tt_clipper",
+    "fans": 120000
+   },
+   "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 47
+   },
+   "hashtags": [
+    {
+     "name": "gta6"
+    }
+   ],
+   "mediaUrls": []
+  },
+  {
+   "id": "7400000000000000002",
+   "webVideoUrl": "https://www.tiktok.com/@sample_tt_gamer/video/7400000000000000002",
+   "text": "SYNTHETIC: my first wanted level in gta 6 lasted 4 seconds #gta6 #gtavi",
+   "createTime": 1795636800,
+   "playCount": 2300000,
+   "diggCount": 280000,
+   "shareCount": 12000,
+   "commentCount": 4100,
+   "collectCount": 0,
+   "isAd": false,
+   "isSlideshow": false,
+   "authorMeta": {
+    "name": "sample_tt_gamer",
+    "fans": 15000
+   },
+   "videoMeta": {
+    "width": 1080,
+    "height": 1920,
+    "duration": 21
+   },
+   "hashtags": [
+    {
+     "name": "gta6"
+    },
+    {
+     "name": "gtavi"
+    }
+   ],
+   "mediaUrls": []
+  },
+  {
+   "id": "7400000000000000003",
+   "webVideoUrl": "https://www.tiktok.com/@sample_tt_bigpage/video/7400000000000000003",
+   "text": "SYNTHETIC: part 37 credit: unknown #gta6 #fyp #foryou #viral #gaming #funny #meme",
+   "createTime": 1795716000,
+   "playCount": 900000,
+   "diggCount": 41000,
+   "shareCount": 900,
+   "commentCount": 700,
+   "collectCount": 0,
+   "isAd": false,
+   "isSlideshow": false,
+   "authorMeta": {
+    "name": "sample_tt_bigpage",
+    "fans": 6100000
+   },
+   "videoMeta": {
+    "width": 720,
+    "height": 1280,
+    "duration": 12
+   },
+   "hashtags": [
+    {
+     "name": "gta6"
+    },
+    {
+     "name": "fyp"
+    },
+    {
+     "name": "foryou"
+    },
+    {
+     "name": "viral"
+    },
+    {
+     "name": "gaming"
+    },
+    {
+     "name": "funny"
+    },
+    {
+     "name": "meme"
+    }
+   ],
+   "mediaUrls": []
+  },
+  {
+   "id": "7400000000000000004",
+   "webVideoUrl": "https://www.tiktok.com/@sample_tt_creator/video/7400000000000000004",
+   "text": "SYNTHETIC: I drove the whole map without stopping",
+   "createTime": 1795564800,
+   "playCount": 1200000,
+   "diggCount": 160000,
+   "shareCount": 8800,
+   "commentCount": 2100,
+   "collectCount": 0,
+   "isAd": false,
+   "isSlideshow": false,
+   "authorMeta": {
+    "name": "sample_tt_creator",
+    "fans": 48000
+   },
+   "videoMeta": {
+    "width": 1920,
+    "height": 1080,
+    "duration": 58
+   },
+   "hashtags": [
+    {
+     "name": "gta6"
+    }
+   ],
+   "mediaUrls": []
+  }
+ ],
+ "youtube": [
+  {
+   "id": "SAMPLEyt001",
+   "title": "SYNTHETIC: Streamer gets BUSTED in GTA 6 #shorts",
+   "channel": "Sample Clips Channel",
+   "channel_follower_count": 220000,
+   "view_count": 1800000,
+   "like_count": 74000,
+   "comment_count": 1900,
+   "duration": 38,
+   "upload_date": "20261125",
+   "width": 1080,
+   "height": 1920
+  },
+  {
+   "id": "SAMPLEyt002",
+   "title": "SYNTHETIC: GTA 6 raw gameplay, the bridge jump",
+   "channel": "Sample Raw Gameplay",
+   "channel_follower_count": 9000,
+   "view_count": 410000,
+   "like_count": 21000,
+   "comment_count": 800,
+   "duration": 95,
+   "upload_date": "20261124",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "id": "SAMPLEyt003",
+   "title": "SYNTHETIC: compilation of the funniest GTA 6 moments",
+   "channel": "Sample Compilations",
+   "channel_follower_count": 1500000,
+   "view_count": 600000,
+   "like_count": 9000,
+   "comment_count": 300,
+   "duration": 3400,
+   "upload_date": "20261123",
+   "width": 1920,
+   "height": 1080
+  }
+ ]
+}

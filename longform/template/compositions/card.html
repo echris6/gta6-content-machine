@@ -1,0 +1,262 @@
+<!-- The chapter card (ported from gta/73-chapter-counter, gauntlet r05: 16:9 7, Shorts 8, 2026-11-21): a lit navy board, a
+     mechanical NN / 14 counter drum (real Three.js cylinders, one per column, digits on a canvas texture, key + rim + softbox
+     env) and the two-line "X BECOMES Y" headline. Kicker, "/ 14", headline and rule rise in through masks; the drum winds
+     back, rolls, overshoots and snaps into its detent (3-frame light hit, 1-frame punch). At 1.5 s a window irises open on the
+     right: in the film it is a HOLE in the board showing the chapter's first shot underneath; on the cut the hole expands to
+     the full frame while the board slides up, and the docked drum becomes the persistent NN / 14 chip for the rest of the
+     chapter. Mounted over a chapter from index.html for the chapter's whole duration with variables: cid, dur, cfg (JSON:
+     num, of, kick, a, v, b). EVERY motion is a pure function of the composition clock (GSAP proxy + hf-seek): no GSAP tweens
+     are added after the timeline is registered, so a parallel render worker can never nest an incomplete timeline. -->
+<html lang="en" data-composition-variables='[
+  {"id":"cid","type":"string","label":"Composition id","default":"card"},
+  {"id":"dur","type":"number","label":"Duration","default":0},
+  {"id":"cfg","type":"string","label":"Config JSON","default":""}
+]'>
+<template>
+  <style>
+    .cc-root { position: absolute; inset: 0; overflow: hidden; background: transparent; font-family: "Oswald", sans-serif; color: #ECEBFA; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+    .cc-shake { position: absolute; inset: 0; }
+    .cc-o { position: absolute; }
+    .cc-card { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+    .cc-board { position: absolute; inset: 0; background: linear-gradient(180deg, #121733 0%, #0C1022 55%, #090C19 100%); }
+    .cc-pool { position: absolute; left: -430px; top: -380px; width: 1800px; height: 1500px; will-change: transform; background: radial-gradient(ellipse 46% 44% at 50% 50%, rgba(50,60,112,0.95) 0%, rgba(38,46,88,0.78) 26%, rgba(24,30,60,0.42) 56%, rgba(12,16,34,0) 100%); }
+    .cc-pool2 { position: absolute; left: 700px; top: -200px; width: 1600px; height: 1300px; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(34,42,84,0.55) 0%, rgba(24,30,62,0.30) 40%, rgba(12,16,34,0) 100%); }
+    .cc-rake { position: absolute; left: -400px; top: 0; width: 2720px; height: 100%; will-change: transform; background: linear-gradient(105deg, rgba(214,222,255,0) 0%, rgba(214,222,255,0) 43%, rgba(214,222,255,0.10) 49%, rgba(214,222,255,0.10) 51%, rgba(214,222,255,0) 57%, rgba(214,222,255,0) 100%); }
+    .cc-sheen { position: absolute; inset: 0; background: linear-gradient(112deg, rgba(255,255,255,0) 30%, rgba(214,222,255,0.05) 46%, rgba(255,255,255,0) 62%); }
+    .cc-vig { position: absolute; inset: 0; background: radial-gradient(ellipse 84% 76% at 44% 44%, rgba(3,4,9,0) 42%, rgba(3,4,9,0.36) 74%, rgba(3,4,9,0.82) 100%); }
+    .cc-grain { position: absolute; inset: 0; opacity: 0.07; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+    .cc-winframe { position: absolute; left: 0; top: 0; border-radius: 6px; pointer-events: none; visibility: hidden; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.16), 0 4px 8px rgba(0,0,0,0.6), 0 60px 120px rgba(0,0,0,0.55); }
+    .cc-wipe { clip-path: inset(100% 0px 0px 0px); white-space: nowrap; padding-bottom: 0.06em; }
+    .cc-wipe > span { display: inline-block; will-change: transform; }
+    .cc-kick { font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: 0.18em; color: #C9C7E8; font-family: "Oswald", sans-serif; }
+    .cc-cof { font-weight: 500; font-size: 72px; line-height: 1; letter-spacing: 0.02em; color: #C9C7E8; font-variant-numeric: tabular-nums; font-family: "Oswald", sans-serif; transform-origin: 0 50%; }
+    .cc-head { font-weight: 700; font-size: 112px; line-height: 1; letter-spacing: 0.01em; font-family: "Oswald", sans-serif; }
+    .cc-head .hl1, .cc-head .hl2 { display: block; }
+    .cc-head .hl2 { margin-top: 2px; }
+    .cc-head .a { color: #DC4852; } .cc-head .v { color: #C9C7E8; } .cc-head .b { color: #F2558E; }
+    .cc-rule { height: 6px; background: #F2558E; transform-origin: 0 50%; transform: scaleX(0); }
+    .cc-drumshadow { position: absolute; border-radius: 50%; pointer-events: none; background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(2,3,8,0.72) 0%, rgba(2,3,8,0.42) 45%, rgba(2,3,8,0) 100%); }
+    .cc-fly { position: absolute; inset: 0; pointer-events: none; }
+    .cc-flyer { position: absolute; transform-origin: 0 0; will-change: transform; }
+    .cc-arrive { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, filter; }
+    .cc-housing { position: absolute; left: 0; top: 0; border-radius: 14px; transform-origin: 50% 50%; will-change: transform; background: linear-gradient(180deg, #2A3159 0%, #1B2143 18%, #141A36 60%, #0E1229 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.6), inset 1px 0 0 rgba(255,255,255,0.06), 0 2px 3px rgba(0,0,0,0.6), 0 18px 34px rgba(0,0,0,0.55), 0 44px 70px -12px rgba(0,0,0,0.6); }
+    .cc-cavity { position: absolute; border-radius: 6px; background: #04050B; overflow: hidden; will-change: filter; box-shadow: inset 0 2px 4px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08); }
+    .cc-cavity canvas { position: absolute; left: 0; top: 0; display: block; }
+    .cc-winshade { position: absolute; inset: 0; pointer-events: none; border-radius: 6px; background: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.34) 9%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 76%, rgba(0,0,0,0.38) 91%, rgba(0,0,0,0.82) 100%); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.75), inset 0 18px 22px -12px rgba(0,0,0,0.85), inset 0 -18px 22px -12px rgba(0,0,0,0.85); }
+    .cc-split { position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0.9) 0 50%, rgba(255,255,255,0.10) 50% 100%); }
+    .cc-divider { position: absolute; top: 0; bottom: 0; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,0,0.9), rgba(0,0,0,0.55) 50%, rgba(255,255,255,0.05)); }
+    .cc-prog { position: absolute; display: flex; align-items: stretch; height: 72px; border-radius: 10px; white-space: nowrap; will-change: transform, clip-path; background: linear-gradient(180deg, #232A4D 0%, #151A38 45%, #0E1226 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), inset 0 -1px 0 rgba(0,0,0,0.7), 0 1px 2px rgba(0,0,0,0.7), 0 4px 6px rgba(0,0,0,0.45), 0 14px 28px rgba(0,0,0,0.5); }
+    .cc-prog .mini { position: relative; flex: none; height: 72px; border-radius: 10px; background: linear-gradient(180deg, #2A3159 0%, #1B2143 18%, #141A36 60%, #0E1229 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.6), 2px 0 4px rgba(0,0,0,0.5); }
+    .cc-prog .minicav { position: absolute; inset: 5px; border-radius: 4px; background: #04050B; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 3px 5px rgba(0,0,0,0.9), inset 0 -2px 4px rgba(0,0,0,0.8), inset 0 0 0 1px rgba(0,0,0,0.8); }
+    .cc-prog .n { font-weight: 700; font-size: 46px; line-height: 1; color: #F1F0FF; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; padding-top: 0.05em; font-family: "Oswald", sans-serif; }
+    .cc-prog .tail { display: flex; align-items: center; padding: 0 20px 0 14px; overflow: hidden; }
+    .cc-prog .d { display: inline-block; font-weight: 500; font-size: 40px; line-height: 1; color: #C9C7E8; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; padding-top: 0.08em; will-change: transform; font-family: "Oswald", sans-serif; }
+  </style>
+  <div id="card" class="cc-root" data-composition-id="card" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="cc-shake">
+      <div class="cc-card">
+        <div class="cc-board"></div><div class="cc-pool" data-layout-allow-overflow></div><div class="cc-pool2" data-layout-allow-overflow></div><div class="cc-rake" data-layout-allow-overflow></div><div class="cc-sheen"></div><div class="cc-vig"></div><div class="cc-grain"></div>
+        <div class="cc-o cc-kick cc-wipe kick"><span data-layout-allow-occlusion></span></div>
+        <div class="cc-o cc-drumshadow drumshadow"></div>
+        <div class="cc-o cc-cof cc-wipe cof"><span data-layout-allow-occlusion></span></div>
+        <div class="cc-o cc-head head">
+          <div class="hl1 cc-wipe"><span><span class="a ha" data-layout-allow-occlusion></span></span></div>
+          <div class="hl2 cc-wipe"><span><span class="v hv" data-layout-allow-occlusion></span> <span class="b hb" data-layout-allow-occlusion></span></span></div>
+        </div>
+        <div class="cc-o cc-rule rule"></div>
+      </div>
+      <div class="cc-winframe winframe" data-layout-allow-overflow></div>
+      <div class="cc-fly fly">
+        <div class="cc-flyer flyer" data-layout-allow-overflow><div class="cc-arrive arrive"><div class="cc-housing housing"><div class="cc-cavity cavity"><canvas class="gl" data-layout-allow-occlusion></canvas><div class="cc-winshade"></div><div class="cc-split"></div></div></div></div></div>
+      </div>
+      <div class="cc-progwrap prog">
+        <div class="cc-prog chip" data-layout-allow-overflow><div class="mini"><div class="minicav"><span class="n chipN" data-layout-allow-occlusion></span></div></div><div class="tail"><span class="d chipD" data-layout-allow-occlusion></span></div></div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    (function () {
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+      const CID = vars.cid || "card";
+      const rootEl = document.getElementById("card"); rootEl.id = CID; rootEl.setAttribute("data-composition-id", CID);
+      const $ = (s) => rootEl.querySelector(s);
+      let CFG = {}; try { CFG = vars.cfg ? JSON.parse(vars.cfg) : {}; } catch (e) { CFG = {}; }
+      const DUR = (parseFloat(vars.dur) || 0) > 0 ? parseFloat(vars.dur) : 4.65;
+      const CONFIG = {
+        num: CFG.num != null ? CFG.num : 1, of: CFG.of != null ? CFG.of : 14,
+        kick: CFG.kick || "SYSTEM", a: CFG.a || "THE HORSE", verb: CFG.v || "BECOMES", b: CFG.b || "THE CAR",
+        colors: { ink: "#F1F0FF", drum: "#1B2246", drumLow: "#131837" },
+        layout: { W: 1920, H: 1080, x: 192, kickTop: 134, housingTop: 200, inset: 16, R: 400, colLen: 184, gap: 6, winH: 420, cap: 196, headSize: 112, headTop: 684, ruleTop: 936, ruleW: 520, safeRight: 1824, chipRight: 64, chipTop: 48, chipH: 72, camD: 1700, win: [1000, 200, 824, 464] },
+        timing: { kick: 0.05, of: 0.22, head: 0.34, head2: 0.44, rule: 0.62, roll: 0.50, lock: 1.08, win: 1.50, fold: 2.36, fly: 2.50, cardOut: 2.55, chipIn: 2.92, end: DUR }
+      };
+      const T = CONFIG.timing, L = CONFIG.layout;
+      const FPS = 30, F = 1 / FPS, E = (e) => gsap.parseEase(e), lerp = (a, b, t) => a + (b - a) * t, clamp01 = (x) => Math.max(0, Math.min(1, x));
+      const seg = (t, at, dur) => clamp01((t - at) / dur);
+      const eExpo = E("expo.out"), eP2o = E("power2.out"), eP2i = E("power2.in"), eP3i = E("power3.in"), eP3o = E("power3.out"), eIO3 = E("power3.inOut"), eSine = E("sine.inOut");
+      const from = Math.max(0, CONFIG.num - 1), to = CONFIG.num;
+      const fs = String(from).padStart(2, "0"), ts = String(to).padStart(2, "0");
+      $(".kick > span").textContent = CONFIG.kick; $(".cof > span").textContent = "/ " + CONFIG.of;
+      $(".ha").textContent = CONFIG.a; $(".hv").textContent = CONFIG.verb; $(".hb").textContent = CONFIG.b;
+      $(".chipN").textContent = ts; $(".chipD").textContent = "/ " + CONFIG.of;
+      const head = $(".head"), card = $(".cc-card"), chip = $(".chip"), progWrap = $(".prog"), flyWrap = $(".fly"), winframe = $(".winframe"), shakeEl = $(".cc-shake");
+      const kick = $(".kick"), cof = $(".cof"), hl1 = head.querySelector(".hl1"), hl2 = head.querySelector(".hl2"), rule = $(".rule"), arrive = $(".arrive"), pool = $(".cc-pool"), rake = $(".cc-rake"), flyer = $(".flyer"), housing = $(".housing"), cavity = $(".cavity"), sh = $(".drumshadow"), dEl = $(".chipD");
+      chip.style.right = L.chipRight + "px"; chip.style.top = L.chipTop + "px";
+      progWrap.style.visibility = "hidden";
+
+      // ---- the registered timeline holds only the clock proxy; every visual is computed in renderAt(t) ----
+      let renderAt = () => {};
+      const tl = gsap.timeline({ paused: true }); const proxy = { _t: 0 };
+      Object.defineProperty(proxy, "t", { get() { return this._t; }, set(v) { this._t = v; renderAt(v); } });
+      tl.fromTo(proxy, { t: 0 }, { t: DUR, duration: DUR, ease: "none", immediateRender: false }, 0);
+      window.addEventListener("hf-seek", () => { renderAt(proxy._t); });
+      window.__timelines = window.__timelines || {}; window.__timelines[CID] = tl;
+      window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady[CID] = Promise.all(["700 100px Oswald", "500 100px Oswald"].map((f) => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready).then(build).catch((e) => { console.error("card build failed", e); });
+
+      function build() {
+        const mc = document.createElement("canvas").getContext("2d");
+        const measure = (font, s) => { mc.font = font; return mc.measureText(s); };
+        const capRatio = measure("700 100px Oswald", "0").actualBoundingBoxAscent / 100;
+        const digitFont = L.cap / capRatio;
+        const bearingT = Math.max(0, -measure("700 " + L.headSize + "px Oswald", CONFIG.a[0]).actualBoundingBoxLeft);
+        const bearing0 = -measure("700 " + digitFont.toFixed(1) + "px Oswald", fs[0]).actualBoundingBoxLeft;
+        const w0 = measure("700 " + digitFont.toFixed(1) + "px Oswald", "0").width;
+        const winW = L.colLen * 2 + L.gap, winH = L.winH, hW = winW + L.inset * 2, hH = winH + L.inset * 2;
+        const inkLeftInWin = (L.colLen - w0) / 2 + bearing0;
+        const hx = Math.round(L.x + bearingT - L.inset - inkLeftInWin), hy = L.housingTop, tx = L.x;
+        flyer.style.left = hx + "px"; flyer.style.top = hy + "px"; flyer.style.width = hW + "px"; flyer.style.height = hH + "px";
+        housing.style.width = hW + "px"; housing.style.height = hH + "px";
+        cavity.style.left = L.inset + "px"; cavity.style.top = L.inset + "px"; cavity.style.width = winW + "px"; cavity.style.height = winH + "px";
+        const div = document.createElement("div"); div.className = "cc-divider"; div.style.left = L.colLen + "px"; div.style.width = L.gap + "px"; cavity.appendChild(div);
+        sh.style.left = (hx - 40) + "px"; sh.style.top = (hy + hH - 70) + "px"; sh.style.width = (hW + 80) + "px"; sh.style.height = "150px";
+        kick.style.left = (tx - Math.max(0, -measure("500 44px Oswald", CONFIG.kick[0]).actualBoundingBoxLeft)) + "px"; kick.style.top = L.kickTop + "px";
+        head.style.left = tx + "px"; head.style.top = L.headTop + "px"; head.style.width = (L.safeRight - tx) + "px";
+        rule.style.left = (tx + bearingT) + "px"; rule.style.top = L.ruleTop + "px"; rule.style.width = L.ruleW + "px";
+        const strut = document.createElement("span"); strut.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; cof.appendChild(strut);
+        cof.style.left = (hx + hW + 26) + "px"; cof.style.top = "0px";
+        const baselineInBox = strut.offsetTop; strut.remove();
+        const digitBaseline = hy + L.inset + winH / 2 + L.cap / 2;
+        cof.style.top = Math.round(digitBaseline - baselineInBox) + "px";
+        head.querySelectorAll(".cc-wipe").forEach((h) => { h.style.fontSize = ""; const w = h.firstElementChild.offsetWidth; const max = L.safeRight - tx; if (w > max) h.style.fontSize = Math.floor(L.headSize * max / w) + "px"; });
+        const mini = $(".mini"); const dockS = L.chipH / hH, miniW = Math.round(hW * dockS); mini.style.width = miniW + "px";
+        const chipW = Math.round(miniW + 34 + measure("500 40px Oswald", "/ " + CONFIG.of).width + 0.02 * 40 * 4); chip.style.width = chipW + "px";
+        const dockX = L.W - L.chipRight - chipW, dockY = L.chipTop, tailW = chipW - miniW, cofW = cof.offsetWidth;
+
+        // ---- Three.js drum ----
+        const Wc = winW, Hc = winH, canvas = $(".gl"); canvas.width = Wc; canvas.height = Hc; canvas.style.width = Wc + "px"; canvas.style.height = Hc + "px";
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: true });
+        renderer.setPixelRatio(1); renderer.setSize(Wc, Hc, false); renderer.setClearColor(0x000000, 0);
+        renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+        const scene = new THREE.Scene();
+        const D = L.camD, fov = 2 * Math.atan((Hc / 2) / D) * 180 / Math.PI;
+        const camera = new THREE.PerspectiveCamera(fov, Wc / Hc, 50, D * 3); camera.position.set(0, 0, D); camera.lookAt(0, 0, 0);
+        const envScene = new THREE.Scene();
+        envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+          vertexShader: "varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+          fragmentShader: "varying vec3 vP; void main(){ float y = vP.y; vec3 top = vec3(0.55,0.60,0.72), hor = vec3(0.07,0.08,0.12), low = vec3(0.008,0.009,0.014);" +
+            " vec3 c = y > 0.0 ? mix(hor, top, smoothstep(0.05, 0.8, y)) : mix(hor, low, smoothstep(0.0, 0.5, -y)); gl_FragColor = vec4(c, 1.0); }" })));
+        const panel = (w, h, x, y, z, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m); };
+        panel(40, 10, -8, 26, 24, new THREE.Color(3.2, 3.1, 3.0)); panel(30, 3, 10, -22, 20, new THREE.Color(0.6, 0.8, 1.2));
+        scene.environment = new THREE.PMREMGenerator(renderer).fromScene(envScene, 0.0, 0.1, 200).texture;
+        const key = new THREE.DirectionalLight(0xfff0e2, 2.6); key.position.set(-0.75, 1.0, 0.85); scene.add(key);
+        const rim = new THREE.DirectionalLight(0x9db6ff, 0.55); rim.position.set(0.7, -0.7, 0.45); scene.add(rim);
+        const flare = new THREE.DirectionalLight(0xffffff, 0); flare.position.set(0.05, 0.55, 1.0); scene.add(flare);
+        scene.add(new THREE.HemisphereLight(0xd7ddff, 0x05060c, 0.5));
+        const pitch = 2 * Math.PI * L.R / 10, cell = Math.min(400, Math.round(pitch * 1.15)), k = cell / pitch, Tw = Math.round(L.colLen * k);
+        const tc = document.createElement("canvas"); tc.width = Tw; tc.height = cell * 10; const g = tc.getContext("2d");
+        const grad = g.createLinearGradient(0, 0, Tw, 0); grad.addColorStop(0, CONFIG.colors.drumLow); grad.addColorStop(0.5, CONFIG.colors.drum); grad.addColorStop(1, CONFIG.colors.drumLow);
+        g.fillStyle = grad; g.fillRect(0, 0, Tw, cell * 10);
+        g.fillStyle = "rgba(0,0,0,0.35)"; for (let i = 0; i < 10; i++) g.fillRect(0, i * cell - 1, Tw, 2);
+        g.font = "700 " + (digitFont * k).toFixed(1) + "px Oswald"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = CONFIG.colors.ink;
+        for (let i = 0; i < 10; i++) g.fillText(String(i), Tw / 2, i * cell + cell / 2 + (L.cap * k) / 2);
+        const tex = new THREE.CanvasTexture(tc); tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.wrapT = THREE.RepeatWrapping;
+        tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true;
+        const mat = new THREE.MeshPhysicalMaterial({ map: tex, color: 0xffffff, roughness: 0.42, metalness: 0.25, clearcoat: 0.55, clearcoatRoughness: 0.22, envMapIntensity: 1.15, side: THREE.DoubleSide });
+        function drumGeo(R, len, N) {
+          const pos = [], nrm = [], uv = [], idx = [];
+          for (let i = 0; i <= N; i++) { const th = i / N * Math.PI * 2, cy = Math.cos(th), sz = Math.sin(th); for (let j = 0; j <= 1; j++) { pos.push(-len / 2 + j * len, R * cy, R * sz); nrm.push(0, cy, sz); uv.push(j, i / N); } }
+          for (let i = 0; i < N; i++) { const a = i * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, c, b, b, c, d); }
+          const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(nrm, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx); return geo;
+        }
+        const root3 = new THREE.Group(); root3.position.set(0, 0, -L.R); scene.add(root3);
+        const wheels = [];
+        for (let c = 0; c < 2; c++) {
+          const m = new THREE.Mesh(drumGeo(L.R, L.colLen, 160), mat); m.position.x = -winW / 2 + L.colLen / 2 + c * (L.colLen + L.gap); root3.add(m);
+          const a = parseInt(fs[c], 10), b = parseInt(ts[c], 10);
+          wheels.push({ mesh: m, from: a, to: a === b ? a : (b < a ? b + 10 : b), rolls: a !== b });
+        }
+        const capMat = new THREE.MeshStandardMaterial({ color: 0x05060c, roughness: 0.9, metalness: 0.1 });
+        wheels.forEach((w) => { [-1, 1].forEach((s) => { const d = new THREE.Mesh(new THREE.CircleGeometry(L.R, 96), capMat); d.position.set(w.mesh.position.x + s * L.colLen / 2, 0, 0); d.rotation.y = s * Math.PI / 2; root3.add(d); }); });
+        const eWind = E("power2.out"), eRoll = E("power2.inOut"), eSnap = E("power3.in");
+        const R0 = T.roll, rollEnd = T.lock - 0.10;
+        const posOf = (t) => { if (t < R0 + 0.12) return -0.12 * eWind(seg(t, R0, 0.12)); if (t < rollEnd) return lerp(-0.12, 1.14, eRoll(seg(t, R0 + 0.12, rollEnd - R0 - 0.12))); return lerp(1.14, 1.0, eSnap(seg(t, rollEnd, 0.10))); };
+        const hitK = (t) => { const tau = t - T.lock; if (tau < 0) return 0; const a = F, hold = 3 * F; return tau < a ? tau / a : tau < a + hold ? 1 : 1 - eP2o(clamp01((tau - a - hold) / 0.26)); };
+        const punchK = (t) => { const f = Math.round((t - T.lock) * FPS); return f < 0 ? 0 : [1, 0.6, 0.25, 0.08][f] || 0; };
+        const [wx, wy, ww, wh] = L.win;
+        function holeRect(t) {
+          if (t < T.win) return null;
+          const ir = eExpo(seg(t, T.win, 0.30)), ex = eIO3(seg(t, T.fly, T.chipIn + 0.03 - T.fly));
+          const x = lerp(wx, 0, ex), y = lerp(wy, 0, ex), w = lerp(ww, L.W, ex), h = lerp(wh, L.H, ex);
+          const hh = h * ir; return { x, y: y + (h - hh) / 2, w, h: hh, full: ex >= 1 };
+        }
+        // mask rise: clip from the bottom + y + blur, opacity always 1 (lesson 23)
+        const riseEl = (el, at, dur, dy, t) => {
+          const u = eExpo(seg(t, at, dur)), uy = eExpo(seg(t, at, dur * 1.2)), ub = eP2o(seg(t, at, dur * 0.8)), inner = el.firstElementChild;
+          el.style.clipPath = "inset(" + ((1 - u) * 100).toFixed(2) + "% 0px 0px 0px)";
+          inner.style.transform = "translateY(" + (dy * (1 - uy)).toFixed(2) + "px)";
+          inner.style.filter = ub < 1 ? "blur(" + (8 * (1 - ub)).toFixed(2) + "px)" : "none";
+        };
+        const liftY = -(hy - 56), liftS = 0.8;   // lift to 56 px from the top edge, still in frame, then drop into the corner
+
+        renderAt = function (t) {
+          // drum
+          const p = posOf(t), steps = (w) => w.rolls ? (w.to - w.from) : 0;
+          wheels.forEach((w) => { const d = w.from + steps(w) * p; w.mesh.rotation.x = Math.PI / 2 - 2 * Math.PI * (d + 0.5) / 10; });
+          const hk = hitK(t), drift = seg(t, 0.3, 2.3);
+          key.position.set(lerp(-0.85, -0.35, drift), 1.0, 0.85); key.intensity = 2.6 + 1.8 * hk; flare.intensity = 1.8 * hk; renderer.toneMappingExposure = 1.05 + 0.12 * hk;
+          if (t < T.chipIn + 0.5) renderer.render(scene, camera);
+          const pk = punchK(t);
+          housing.style.transform = pk > 0 ? "translateY(" + (3 * pk).toFixed(2) + "px) scale(" + (1 - 0.016 * pk).toFixed(4) + ")" : "";
+          cavity.style.filter = hk > 0.01 ? "brightness(" + (1 + 0.22 * hk).toFixed(3) + ")" : "";
+          // type reveals
+          riseEl(kick, T.kick, 0.30, 30, t); riseEl(cof, T.of, 0.34, 48, t); riseEl(hl1, T.head, 0.38, 70, t); riseEl(hl2, T.head2, 0.40, 70, t);
+          rule.style.transform = "scaleX(" + eExpo(seg(t, T.rule, 0.42)).toFixed(4) + ")";
+          // the fold: "/ 14" is swallowed by the drum, the kicker wipes out, before the lift
+          const fo = eP3i(seg(t, T.fold, 0.16)), ko = eP2i(seg(t, T.fold, 0.12));
+          if (fo > 0) cof.style.transform = "translateX(" + (-(cofW + 40) * fo).toFixed(1) + "px) scale(" + (1 - 0.96 * fo).toFixed(4) + ")"; else cof.style.transform = "";
+          if (ko > 0) kick.style.clipPath = "inset(0% 0px " + (ko * 100).toFixed(2) + "% 0px)";
+          // the drum arrives (a settle, never a fade); the key light rakes across the board
+          const ar = eExpo(seg(t, 0, 0.22));
+          arrive.style.transform = "scale(" + lerp(0.96, 1, ar).toFixed(4) + ") translateY(" + (18 * (1 - ar)).toFixed(2) + "px)"; arrive.style.filter = ar < 1 ? "blur(" + (6 * (1 - ar)).toFixed(2) + "px)" : "none";
+          const pu = eSine(seg(t, 0, T.cardOut)); pool.style.transform = "translate(" + (70 * pu).toFixed(1) + "px," + (24 * pu).toFixed(1) + "px) scale(" + (1 + 0.05 * pu).toFixed(4) + ")";
+          rake.style.transform = "translateX(" + lerp(-900, 900, eSine(seg(t, 0.2, T.fold - 0.2))).toFixed(1) + "px)";
+          // dock: lift straight up, then drop into the chip's corner while the board slides up
+          const u1 = eP2i(seg(t, T.fly, 0.16)), u2 = eP3o(seg(t, T.fly + 0.16, T.chipIn - T.fly - 0.16));
+          let fx = 0, fy = liftY * u1, fsc = lerp(1, liftS, u1);
+          if (u2 > 0) { fx = (dockX - hx) * u2; fy = lerp(liftY, dockY - hy, u2); fsc = lerp(liftS, dockS, u2); }
+          flyer.style.transform = "translate(" + fx.toFixed(1) + "px," + fy.toFixed(1) + "px) scale(" + fsc.toFixed(4) + ")";
+          const so = eP2i(seg(t, T.fly, 0.14)); sh.style.opacity = (1 - so).toFixed(3); sh.style.transform = "scale(" + (1 - 0.4 * so).toFixed(3) + ")";
+          const co = eP3i(seg(t, T.cardOut, 0.40)); card.style.transform = "translateY(" + (-L.H * co).toFixed(1) + "px)";
+          // the hole
+          const hr = holeRect(t), cardOn = t < T.cardOut + 0.42;
+          card.style.visibility = cardOn ? "visible" : "hidden";
+          if (hr && !hr.full) {
+            card.style.clipPath = "path(evenodd, 'M0 0H1920V1080H0Z M" + hr.x.toFixed(1) + " " + hr.y.toFixed(1) + "h" + hr.w.toFixed(1) + "v" + hr.h.toFixed(1) + "h-" + hr.w.toFixed(1) + "Z')";
+            winframe.style.visibility = cardOn ? "visible" : "hidden"; winframe.style.left = hr.x.toFixed(1) + "px"; winframe.style.top = hr.y.toFixed(1) + "px"; winframe.style.width = hr.w.toFixed(1) + "px"; winframe.style.height = hr.h.toFixed(1) + "px";
+          } else { card.style.clipPath = hr && hr.full ? "inset(100% 0 0 0)" : "none"; winframe.style.visibility = "hidden"; }
+          flyWrap.style.visibility = t < T.chipIn ? "visible" : "hidden";
+          // the chip: the docked drum is already in place; the "/ 14" tail unfolds out of it, then it holds for the chapter
+          const ci = eExpo(seg(t, T.chipIn, 0.14)), di = eExpo(seg(t, T.chipIn, 0.16));
+          progWrap.style.visibility = t >= T.chipIn ? "visible" : "hidden";
+          chip.style.clipPath = "inset(0px " + (tailW * (1 - ci)).toFixed(1) + "px 0px 0px)"; dEl.style.transform = "translateX(" + (-tailW * (1 - di)).toFixed(1) + "px)";
+          // the lock: a 0.24 s shake, from time
+          const fsh = Math.floor((t - T.lock) * FPS + 1e-6); let shx = 0, shy = 0;
+          if (fsh >= 0 && fsh < 7) { const dd = 3 * (1 - fsh / 7); shx = fsh % 2 ? -dd : dd; shy = (fsh % 2 ? dd : -dd) * 0.6; }
+          shakeEl.style.transform = (shx || shy) ? "translate(" + shx.toFixed(1) + "px," + shy.toFixed(1) + "px)" : "none";
+        };
+        renderAt(proxy._t);
+      }
+    })();
+  </script>
+</template>

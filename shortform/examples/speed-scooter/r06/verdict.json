@@ -1,0 +1,9 @@
+{"score": 7,
+ "subscores": {"hook": 7, "story_pacing": 8, "graphics": 8, "captions": 8, "layout_footage": 7, "audio": 7},
+ "defects": [],
+ "top_fixes": [
+  "30.2-33.3: the punchline ('Bro, that car was so slow') plays over a static respawn postcard that fills the lower 60% of the frame, then hard-freezes for 0.8 s (32.53-33.3). Give the payoff to Speed: go big or full-screen on the cam (or a strong punch-in) for the line, and keep the freeze to 0.5 s or less.",
+  "Dialog mix: the theft line 'Hey, get out... where the f*** you think you're going?' (4.9-7.5) sits about 6 LU under the hook (-20 to -22 LUFS momentary vs -14), and the cop's 'Don't move' (16.1-16.6) is buried 6-11 dB under the siren/whoosh hit at the cut. Ride the theft dialog up about 5 dB and duck the hit after its transient.",
+  "Attribute speakers: the cop's lines (16.2-20.4 'DON'T MOVE... I'LL SHOOT', 20.8-22.4 'STOP OR I'LL HIT YOU 4,000 VOLTS', 25.1-27.2 'COUNT OF THREE... GET OFF') use Speed's caption style, so they read as Speed talking. Give NPC/cop lines a distinct colour or a small tag. Also open on a stronger face: 0.0 shows a neutral, downcast Speed."
+ ],
+ "pass": false}

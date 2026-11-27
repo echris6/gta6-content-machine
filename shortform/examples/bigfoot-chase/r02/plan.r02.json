@@ -1,0 +1,102 @@
+{
+  "id": "bigfoot-chase",
+  "brief": "A GTA 6 streamer hears a roar, chases a Bigfoot through the brush to a pond, fires his pistol into the water after it, and is left staring at an empty pond.",
+  "fps": 30,
+  "work": "se",
+  "out": "se/out.mp4",
+  "sources": {
+    "clip": {"file": "src/clip.mp4", "transcript": "src/clip.scribe.json"}
+  },
+  "dossiers": {"clip": "dossier/clip/dossier.json"},
+  "layout": {"kind": "stacked", "seam": 664, "cam": [4, 482, 338, 256], "cam_focus": [0.5, 0.55],
+             "cam_sharpen": "hqdn3d=2:1.5:4:3,unsharp=5:5:0.5",
+             "game": {"clip": [541, 0, 928, 1080]}},
+  "story": {
+    "template": "fail",
+    "beats": [
+      {"beat": "cold open", "segs": ["E0"], "feel": "shock: Bigfoot charging (zoomed so he reads) and the HEY first, then rewind"},
+      {"beat": "the roar", "segs": ["E1", "E1b"], "feel": "dread: a roar from nowhere, WHAT THE F***"},
+      {"beat": "the hunt", "segs": ["E2", "E2b"], "feel": "urgency: he runs toward it, a second roar, HUH?"},
+      {"beat": "the sighting", "segs": ["E3", "E3b"], "feel": "shock: third roar, IT'S BIGFOOT, the game punches in on him in the brush, HEY"},
+      {"beat": "the showdown", "segs": ["E5"], "feel": "rage: eyes widen at the ripples, he empties the clip, F*** YOU BIGFOOT"},
+      {"beat": "gone", "segs": ["E6", "E6b", "FZ"], "feel": "deadpan: the water goes still, WHAT?"}
+    ]
+  },
+  "events": {"SHOT": "E5+1.333"},
+  "segments": [
+    {"id": "E0", "src": "clip", "kind": "cold", "in": 35.66, "game_in": 35.66, "frames": 21, "rewind_frames": 9,
+     "fx": [{"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2},
+            {"do": "zoom", "band": "game", "z": 1.3, "fx": 0.0, "fy": 0.0}]},
+    {"id": "E1", "src": "clip", "in": 5.45, "out": 6.35,
+     "fx": [{"do": "grade", "band": "both", "look": "tension"},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2}]},
+    {"id": "E1b", "src": "clip", "in": 7.62, "out": 9.00,
+     "fx": [{"do": "grade", "band": "both", "look": "tension"},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2}]},
+    {"id": "E2", "src": "clip", "in": 10.00, "out": 10.80,
+     "fx": [{"do": "grade", "band": "both", "look": "tension"},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2}]},
+    {"id": "E2b", "src": "clip", "in": 20.10, "out": 21.27,
+     "fx": [{"do": "grade", "band": "both", "look": "tension"},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2},
+            {"do": "zoom", "band": "game", "z": 1.1, "fx": 0.7, "fy": 0.5}]},
+    {"id": "E3", "src": "clip", "in": 29.93, "out": 30.55,
+     "fx": [{"do": "grade", "band": "both", "look": "tension"},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2}]},
+    {"id": "E3b", "src": "clip", "in": 31.05, "out": 36.35,
+     "fx": [{"do": "grade", "band": "both", "look": "tension"},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2},
+            {"do": "punch", "band": "cam", "at": 1.67, "amt": 0.15, "dur": 0.08, "fx": 0.0, "fy": 0.2},
+            {"do": "punch", "band": "game", "at": 3.85, "amt": 0.2, "dur": 0.1, "fx": 0.08, "fy": 0.22}]},
+    {"id": "E5", "src": "clip", "in": 37.38, "out": 41.05,
+     "fx": [{"do": "grade", "band": "both", "look": "tension"},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2},
+            {"do": "punch", "band": "cam", "at": 0.13, "amt": 0.15, "dur": 0.08, "fx": 0.0, "fy": 0.2},
+            {"do": "jolt", "band": "game", "at": 1.333, "amt": 0.07, "k": 5, "shake": 7, "flash": 0},
+            {"do": "jolt", "band": "game", "at": 1.667, "amt": 0.035, "k": 9},
+            {"do": "jolt", "band": "game", "at": 1.9, "amt": 0.035, "k": 9},
+            {"do": "jolt", "band": "game", "at": 2.133, "amt": 0.035, "k": 9},
+            {"do": "jolt", "band": "game", "at": 2.333, "amt": 0.035, "k": 9},
+            {"do": "jolt", "band": "game", "at": 2.6, "amt": 0.035, "k": 9}]},
+    {"id": "E6", "src": "clip", "in": 41.05, "out": 41.95,
+     "fx": [{"do": "push", "band": "game", "rate": 0.025},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2}]},
+    {"id": "E6b", "src": "clip", "in": 44.00, "out": 45.84,
+     "fx": [{"do": "push", "band": "game", "z0": 1.0225, "rate": 0.025},
+            {"do": "zoom", "band": "cam", "z": 1.15, "fx": 0.0, "fy": 0.2},
+            {"do": "punch", "band": "cam", "at": 1.38, "amt": 0.13, "dur": 0.08, "fx": 0.0, "fy": 0.2}]},
+    {"id": "FZ", "src": "clip", "kind": "hold", "at": 45.82, "frames": 30,
+     "fx": [{"do": "zoom", "band": "cam", "z": 1.28, "fx": 0.0, "fy": 0.2},
+            {"do": "zoom", "band": "game", "z": 1.068}]}
+  ],
+  "captions": {
+    "hook_end": 1.66,
+    "hot": ["BIGFOOT", "HUH"],
+    "npc": [],
+    "payoff": {"seg": "E6b", "word": "WHAT", "ignite": 0.05}
+  },
+  "components": [
+    {"use": "captions"},
+    {"use": "hook", "line1": "HE CHASED", "keyword": "BIGFOOT", "trim_start": 0.45, "out": 1.8, "end": 2.2}
+  ],
+  "finish": [{"do": "punch", "at": "FZ", "amt": 0.06, "dur": 0.2}],
+  "audio": {
+    "lifts": [{"from": "E1", "to": "E1b", "gain": 2.0},
+              {"from": "E6b+1.30", "to": "FZ", "gain": 1.4}],
+    "sfx": [["boom", "0", 0.55], ["whoosh", "0", 0.45], ["ding", "0.47", 0.40],
+            ["rewind", "E1-0.35", 0.7],
+            ["swoosh_short", "E2b-0.04", 0.35], ["swoosh_short", "E3b-0.04", 0.3],
+            ["punch_hit", "SHOT", 0.75], ["punch_hit", "E5+1.667", 0.6], ["punch_hit", "E5+1.9", 0.6],
+            ["punch_hit", "E5+2.133", 0.6], ["punch_hit", "E5+2.333", 0.6], ["punch_hit", "E5+2.6", 0.6],
+            ["ding", "payoff", 0.32], ["scratch", "FZ-0.05", 0.42]],
+    "stem": -18.0,
+    "music": [
+      {"cue": "chase_2", "from": "0", "to": "E1-0.05", "fin": 0.02, "fout": 0.3},
+      {"cue": "horror", "from": "E1", "to": "E2", "fin": 0.02, "fout": 0.08},
+      {"cue": "chase_2", "from": "E2", "to": "E3-0.03", "fin": 0.03, "fout": 0.05, "offset": 4.0, "trim": -4.0},
+      {"cue": "tension", "from": "E3", "to": "E5", "fin": 0.02, "fout": 0.08},
+      {"cue": "chase", "from": "E5", "to": "SHOT-0.02", "fin": 0.03, "fout": 0.02, "trim": -2.0},
+      {"cue": "chase", "from": "SHOT-0.02", "to": "E6", "fin": 0.02, "fout": 0.05, "offset": 1.313, "trim": -2.5}
+    ]
+  }
+}

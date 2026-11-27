@@ -1,0 +1,8 @@
+# Most tools are Python standard library only. These are needed for perception (short form),
+# motion curves, contact sheets and previews.
+numpy>=1.26
+opencv-python>=4.9
+pillow>=10.0
+scipy>=1.11        # short-form perception
+requests>=2.31     # Scribe transcript upload (perceive)
+yt-dlp             # YouTube SEARCH/METADATA only (research/scrapers/yt_search.py, yt_meta.py); media always via Apify

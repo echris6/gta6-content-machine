@@ -1,0 +1,1538 @@
+{
+ "generated": "2026-11-27",
+ "about": "SYNTHETIC example index: the real schema (footage/merge.py output) with made-up shots and no media files. Lets build.py --dry, the gates and search.py run offline. Build your own library with footage/README.md.",
+ "vocab": {
+  "subject": "see footage/merge.py VOCAB"
+ },
+ "sources": [
+  {
+   "key": "demo",
+   "vid": "SYNTHETIC-gta6",
+   "game": "gta6",
+   "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+   "channel": "Rockstar Games",
+   "uploaded": "2025-05-06",
+   "kind": "trailer",
+   "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+   "url": "https://example.invalid/gta6-trailer",
+   "rockstar_channel": true,
+   "reference_only": false,
+   "res": "1920x1080",
+   "fps": 30.0,
+   "dur": 120.0,
+   "audio": "music"
+  },
+  {
+   "key": "demo",
+   "vid": "SYNTHETIC-rdr2",
+   "game": "rdr2",
+   "title": "SYNTHETIC example: official RDR2 gameplay video (no media)",
+   "channel": "Rockstar Games",
+   "uploaded": "2018-08-09",
+   "kind": "gameplay",
+   "file": "footage/library/src/yt-SYNTHETIC-rdr2.mp4",
+   "url": "https://example.invalid/rdr2-gameplay",
+   "rockstar_channel": true,
+   "reference_only": false,
+   "res": "1920x1080",
+   "fps": 30.0,
+   "dur": 60.0,
+   "audio": "voice"
+  },
+  {
+   "key": "demo",
+   "vid": "SYNTHETIC-gta5",
+   "game": "gta5",
+   "title": "SYNTHETIC example: official GTA V gameplay video (no media)",
+   "channel": "Rockstar Games",
+   "uploaded": "2013-07-09",
+   "kind": "gameplay",
+   "file": "footage/library/src/yt-SYNTHETIC-gta5.mp4",
+   "url": "https://example.invalid/gta5-gameplay",
+   "rockstar_channel": true,
+   "reference_only": false,
+   "res": "1920x1080",
+   "fps": 30.0,
+   "dur": 60.0,
+   "audio": "voice"
+  },
+  {
+   "key": "cap",
+   "vid": "cap",
+   "game": "gta6",
+   "title": "SYNTHETIC example: a raw no-commentary gameplay capture by a player (no media)",
+   "channel": "Example Creator",
+   "uploaded": "2026-11-27",
+   "kind": "third_party",
+   "file": "footage/library/src/tp-cap.mp4",
+   "url": "https://example.invalid/player-capture",
+   "rockstar_channel": false,
+   "reference_only": false,
+   "res": "1920x1080",
+   "fps": 60.0,
+   "dur": 40.0,
+   "license": "youtube-standard",
+   "creator": "Example Creator",
+   "audio": "game"
+  }
+ ],
+ "counts": {
+  "gta6": {
+   "shots": 16,
+   "usable": 16
+  },
+  "rdr2": {
+   "shots": 4,
+   "usable": 4
+  },
+  "gta5": {
+   "shots": 4,
+   "usable": 4
+  }
+ },
+ "shots": [
+  {
+   "id": "gta6-demo-001",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 0.0,
+   "out": 4.2,
+   "dur": 4.2,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-001.jpg",
+   "desc": "SYNTHETIC: Vice City skyline at night from the air",
+   "subject": [
+    "city-night",
+    "aerial"
+   ],
+   "camera": [
+    "aerial",
+    "tracking"
+   ],
+   "time_of_day": "night",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 1,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-002",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 4.2,
+   "out": 10.7,
+   "dur": 6.5,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-002.jpg",
+   "desc": "SYNTHETIC: neon Art Deco strip with sports cars and a crowd",
+   "subject": [
+    "city-night",
+    "crowd",
+    "car"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-003",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 10.7,
+   "out": 13.8,
+   "dur": 3.1,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-003.jpg",
+   "desc": "SYNTHETIC: the Keys bridges over turquoise water, aerial",
+   "subject": [
+    "water",
+    "aerial"
+   ],
+   "camera": [
+    "aerial",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-004",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 13.8,
+   "out": 18.8,
+   "dur": 5.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-004.jpg",
+   "desc": "SYNTHETIC: an airboat crossing a golden swamp",
+   "subject": [
+    "swamp",
+    "boat"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-005",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 18.8,
+   "out": 26.6,
+   "dur": 7.8,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-005.jpg",
+   "desc": "SYNTHETIC: beach crowd at noon",
+   "subject": [
+    "beach",
+    "crowd"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-006",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 26.6,
+   "out": 29.2,
+   "dur": 2.6,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-006.jpg",
+   "desc": "SYNTHETIC: sunset highway into Vice City",
+   "subject": [
+    "sunset",
+    "car"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-007",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 29.2,
+   "out": 34.7,
+   "dur": 5.5,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-007.jpg",
+   "desc": "SYNTHETIC: Jason and Lucia leaving a store with bags",
+   "subject": [
+    "protagonist",
+    "shop"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-008",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 34.7,
+   "out": 38.7,
+   "dur": 4.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-008.jpg",
+   "desc": "SYNTHETIC: police cruisers boxing in a pickup at night",
+   "subject": [
+    "police",
+    "car"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "night",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-009",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 38.7,
+   "out": 44.7,
+   "dur": 6.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-009.jpg",
+   "desc": "SYNTHETIC: a gym on the beach, bench press",
+   "subject": [
+    "gym-body",
+    "beach"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-010",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 44.7,
+   "out": 48.3,
+   "dur": 3.6,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-010.jpg",
+   "desc": "SYNTHETIC: a pink sunset over the marina",
+   "subject": [
+    "sunset",
+    "boat"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-011",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 48.3,
+   "out": 53.5,
+   "dur": 5.2,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-011.jpg",
+   "desc": "SYNTHETIC: downtown traffic at dusk",
+   "subject": [
+    "city-day",
+    "car"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-demo-012",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta6.mp4",
+    "video_id": "SYNTHETIC-gta6",
+    "title": "SYNTHETIC example: official GTA VI trailer (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta6-trailer",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "trailer",
+    "uploaded": "2025-05-06",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 120.0,
+    "audio": "music"
+   },
+   "in": 53.5,
+   "out": 57.9,
+   "dur": 4.4,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-demo-012.jpg",
+   "desc": "SYNTHETIC: a pelican on a dock post",
+   "subject": [
+    "wildlife"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "rdr2-demo-001",
+   "game": "rdr2",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-rdr2.mp4",
+    "video_id": "SYNTHETIC-rdr2",
+    "title": "SYNTHETIC example: official RDR2 gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/rdr2-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2018-08-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 0.0,
+   "out": 4.2,
+   "dur": 4.2,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/rdr2-demo-001.jpg",
+   "desc": "SYNTHETIC: Arthur riding down a muddy frontier street",
+   "subject": [
+    "horse",
+    "mud"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 1,
+   "luma": 80.0
+  },
+  {
+   "id": "rdr2-demo-002",
+   "game": "rdr2",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-rdr2.mp4",
+    "video_id": "SYNTHETIC-rdr2",
+    "title": "SYNTHETIC example: official RDR2 gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/rdr2-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2018-08-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 4.2,
+   "out": 10.7,
+   "dur": 6.5,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/rdr2-demo-002.jpg",
+   "desc": "SYNTHETIC: Arthur at his horse's saddle",
+   "subject": [
+    "horse"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "rdr2-demo-003",
+   "game": "rdr2",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-rdr2.mp4",
+    "video_id": "SYNTHETIC-rdr2",
+    "title": "SYNTHETIC example: official RDR2 gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/rdr2-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2018-08-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 10.7,
+   "out": 13.8,
+   "dur": 3.1,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/rdr2-demo-003.jpg",
+   "desc": "SYNTHETIC: a wanted gunfight on a town street",
+   "subject": [
+    "shootout"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "rdr2-demo-004",
+   "game": "rdr2",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-rdr2.mp4",
+    "video_id": "SYNTHETIC-rdr2",
+    "title": "SYNTHETIC example: official RDR2 gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/rdr2-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2018-08-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 13.8,
+   "out": 18.8,
+   "dur": 5.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/rdr2-demo-004.jpg",
+   "desc": "SYNTHETIC: a rider through a moonlit forest",
+   "subject": [
+    "horse",
+    "forest"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta5-demo-001",
+   "game": "gta5",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta5.mp4",
+    "video_id": "SYNTHETIC-gta5",
+    "title": "SYNTHETIC example: official GTA V gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta5-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2013-07-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 0.0,
+   "out": 4.2,
+   "dur": 4.2,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta5-demo-001.jpg",
+   "desc": "SYNTHETIC: Franklin driving through Los Santos at sunset",
+   "subject": [
+    "car",
+    "sunset"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 1,
+   "luma": 80.0
+  },
+  {
+   "id": "gta5-demo-002",
+   "game": "gta5",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta5.mp4",
+    "video_id": "SYNTHETIC-gta5",
+    "title": "SYNTHETIC example: official GTA V gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta5-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2013-07-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 4.2,
+   "out": 10.7,
+   "dur": 6.5,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta5-demo-002.jpg",
+   "desc": "SYNTHETIC: police chase downtown",
+   "subject": [
+    "police",
+    "car"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta5-demo-003",
+   "game": "gta5",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta5.mp4",
+    "video_id": "SYNTHETIC-gta5",
+    "title": "SYNTHETIC example: official GTA V gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta5-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2013-07-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 10.7,
+   "out": 13.8,
+   "dur": 3.1,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta5-demo-003.jpg",
+   "desc": "SYNTHETIC: Michael on a beach boardwalk",
+   "subject": [
+    "beach",
+    "protagonist"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta5-demo-004",
+   "game": "gta5",
+   "src": {
+    "file": "footage/library/src/yt-SYNTHETIC-gta5.mp4",
+    "video_id": "SYNTHETIC-gta5",
+    "title": "SYNTHETIC example: official GTA V gameplay video (no media)",
+    "channel": "Rockstar Games",
+    "url": "https://example.invalid/gta5-gameplay",
+    "rockstar_channel": true,
+    "reference_only": false,
+    "kind": "gameplay",
+    "uploaded": "2013-07-09",
+    "res": "1920x1080",
+    "fps": 30.0,
+    "dur": 60.0,
+    "audio": "voice"
+   },
+   "in": 13.8,
+   "out": 18.8,
+   "dur": 5.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta5-demo-004.jpg",
+   "desc": "SYNTHETIC: Los Santos skyline from Vinewood hills",
+   "subject": [
+    "city-day",
+    "aerial"
+   ],
+   "camera": [
+    "aerial",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": false,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-cap-001",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/tp-cap.mp4",
+    "video_id": "cap",
+    "title": "SYNTHETIC example: a raw no-commentary gameplay capture by a player (no media)",
+    "channel": "Example Creator",
+    "url": "https://example.invalid/player-capture",
+    "rockstar_channel": false,
+    "reference_only": false,
+    "kind": "third_party",
+    "uploaded": "2026-11-27",
+    "res": "1920x1080",
+    "fps": 60.0,
+    "dur": 40.0,
+    "audio": "game",
+    "license": "youtube-standard",
+    "creator": "Example Creator"
+   },
+   "in": 0.0,
+   "out": 10.0,
+   "dur": 10.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-cap-001.jpg",
+   "desc": "SYNTHETIC: Jason walking Ocean Drive toward the Art Deco hotels, game sound",
+   "subject": [
+    "beach",
+    "protagonist"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": true,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 1,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-cap-002",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/tp-cap.mp4",
+    "video_id": "cap",
+    "title": "SYNTHETIC example: a raw no-commentary gameplay capture by a player (no media)",
+    "channel": "Example Creator",
+    "url": "https://example.invalid/player-capture",
+    "rockstar_channel": false,
+    "reference_only": false,
+    "kind": "third_party",
+    "uploaded": "2026-11-27",
+    "res": "1920x1080",
+    "fps": 60.0,
+    "dur": 40.0,
+    "audio": "game",
+    "license": "youtube-standard",
+    "creator": "Example Creator"
+   },
+   "in": 10.0,
+   "out": 20.0,
+   "dur": 10.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-cap-002.jpg",
+   "desc": "SYNTHETIC: Jason on the sand by the lifeguard tower",
+   "subject": [
+    "beach"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": true,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-cap-003",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/tp-cap.mp4",
+    "video_id": "cap",
+    "title": "SYNTHETIC example: a raw no-commentary gameplay capture by a player (no media)",
+    "channel": "Example Creator",
+    "url": "https://example.invalid/player-capture",
+    "rockstar_channel": false,
+    "reference_only": false,
+    "kind": "third_party",
+    "uploaded": "2026-11-27",
+    "res": "1920x1080",
+    "fps": 60.0,
+    "dur": 40.0,
+    "audio": "game",
+    "license": "youtube-standard",
+    "creator": "Example Creator"
+   },
+   "in": 20.0,
+   "out": 30.0,
+   "dur": 10.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-cap-003.jpg",
+   "desc": "SYNTHETIC: a sidewalk cafe on the strip, people talking",
+   "subject": [
+    "crowd"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "day",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": true,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  },
+  {
+   "id": "gta6-cap-004",
+   "game": "gta6",
+   "src": {
+    "file": "footage/library/src/tp-cap.mp4",
+    "video_id": "cap",
+    "title": "SYNTHETIC example: a raw no-commentary gameplay capture by a player (no media)",
+    "channel": "Example Creator",
+    "url": "https://example.invalid/player-capture",
+    "rockstar_channel": false,
+    "reference_only": false,
+    "kind": "third_party",
+    "uploaded": "2026-11-27",
+    "res": "1920x1080",
+    "fps": 60.0,
+    "dur": 40.0,
+    "audio": "game",
+    "license": "youtube-standard",
+    "creator": "Example Creator"
+   },
+   "in": 30.0,
+   "out": 40.0,
+   "dur": 10.0,
+   "chunk_of_long_take": false,
+   "thumb": "footage/library/thumbs/gta6-cap-004.jpg",
+   "desc": "SYNTHETIC: the strip at night from the sidewalk",
+   "subject": [
+    "city-night"
+   ],
+   "camera": [
+    "wide",
+    "tracking"
+   ],
+   "time_of_day": "night",
+   "motion": {
+    "dir": "right",
+    "speed": "slow",
+    "flow_px": 1.2
+   },
+   "colors": [
+    "blue",
+    "pink"
+   ],
+   "colors_hex": [
+    "#1d2a5c",
+    "#f2558e"
+   ],
+   "text_safe": [
+    "bottom"
+   ],
+   "flags": {
+    "has_logo": false,
+    "has_title_card": false,
+    "has_letterbox": false,
+    "has_hud": true,
+    "has_subtitles": false
+   },
+   "usable": true,
+   "hero": 0,
+   "luma": 80.0
+  }
+ ]
+}

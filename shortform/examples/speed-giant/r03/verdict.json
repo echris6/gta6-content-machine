@@ -1,0 +1,9 @@
+{"score": 8,
+ "subscores": {"hook": 8, "story_pacing": 8, "graphics": 7, "captions": 8, "layout_footage": 7, "audio": 7},
+ "defects": [],
+ "top_fixes": [
+  "13.22-13.33: a 100 ms hole remains at the E3c-E4 join, between 'him?' and 'I'. 5 ms RMS falls from -14 to -47 dB, so the music bed drops out as well as the game audio. Add a 10-20 ms crossfade at the join, or keep the emotional bed running under it.",
+  "19.10-20.30: 1.2 s of Jason standing in the dust with Speed's face flat, between the leap hit (19.07) and the launch (20.4). Trim about 0.4 s so the launch and 'What the-' follow the hit sooner.",
+  "5.00-6.70: 1.7 s on Jason's back while the brute-vs-cops fight is a small red blob in the fire at phone size. Punch toward the fight (upper left of the band) or shorten the shot."
+ ],
+ "pass": true}

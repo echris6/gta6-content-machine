@@ -1,0 +1,8 @@
+{"score": 7, "subscores": {"hook": 6, "story_pacing": 7, "graphics": 7, "captions": 8, "layout_footage": 6, "audio": 7},
+ "defects": [],
+ "top_fixes": [
+  "1.00-3.27: 2.3 s of idle footage (standing at the pickup, then a parking-lot walk) under the roar and WHAT THE F***?. Punch the cam on the roar at 1.0, where his eyes widen, and cut the walk so the run starts sooner.",
+  "9.4-11.17: the tension grade crushes the sighting. Bigfoot is a black shape on near-black brush (t10), and at 10.4 he is half off the left edge of the 9.72 punch. Lift the shadows in E3b and re-anchor or ease the punch so he stays in frame.",
+  "17.11-18.57: the WHAT? cam punch zooms into headphones and the side of his head. Put the emphasis on the game band, where he turns to camera at 17.3-17.6, or anchor the cam punch on his profile. Trim the 0.25 s of digital silence on the freeze (18.30-18.55)."
+ ],
+ "pass": false}

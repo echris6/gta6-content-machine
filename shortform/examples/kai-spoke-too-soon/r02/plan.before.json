@@ -1,0 +1,463 @@
+{
+ "id": "kai-spoke-too-soon",
+ "brief": "Kai Cenat, playing GTA 6 on stream, flees a five-star police chase on a quad bike, hears the cops lose him and brags to chat about escaping, then opens the map and sees the police search zone covering the whole county.",
+ "fps": 30,
+ "work": "se",
+ "out": "se/out.mp4",
+ "sources": {
+  "clip": {
+   "file": "src/clip.mp4",
+   "transcript": "src/clip.scribe.json"
+  }
+ },
+ "dossiers": {
+  "clip": "dossier/clip/dossier.json"
+ },
+ "layout": {
+  "kind": "stacked",
+  "seam": 664,
+  "cam": [
+   4,
+   436,
+   384,
+   212
+  ],
+  "cam_focus": [
+   0.5,
+   0.42
+  ],
+  "game": {
+   "clip": [
+    570,
+    49,
+    884,
+    1030
+   ]
+  }
+ },
+ "effects_ok": {
+  "clip": [
+   [
+    88.767,
+    "pause menu then the map screen fading in from dark: the game's own UI transition, and the map opening is the reveal"
+   ],
+   [
+    63.967,
+    "quad rides from sun into tree shade: natural scene lighting, no tint"
+   ],
+   [
+    65.733,
+    "quad rides from sun into tree shade: natural scene lighting, no tint"
+   ]
+  ]
+ },
+ "story": {
+  "template": "fail",
+  "beats": [
+   {
+    "beat": "cold open",
+    "segs": [
+     "C0"
+    ],
+    "feel": "shock: the purple map and HOLY first, then rewind"
+   },
+   {
+    "beat": "five stars",
+    "segs": [
+     "E1"
+    ],
+    "feel": "danger: max wanted level"
+   },
+   {
+    "beat": "the chase",
+    "segs": [
+     "E2",
+     "E3",
+     "E5"
+    ],
+    "feel": "panic, then the cops lose him"
+   },
+   {
+    "beat": "home free",
+    "segs": [
+     "E6"
+    ],
+    "feel": "relief: pursuit evaded"
+   },
+   {
+    "beat": "the brag",
+    "segs": [
+     "E9"
+    ],
+    "feel": "smug, dramatic irony"
+   },
+   {
+    "beat": "the reveal",
+    "segs": [
+     "E10"
+    ],
+    "feel": "doom: the whole map is a search zone"
+   },
+   {
+    "beat": "punchline",
+    "segs": [
+     "E11",
+     "FZ2"
+    ],
+    "feel": "disbelief turned comic"
+   }
+  ]
+ },
+ "events": {
+  "REVEAL": "E10+1.70"
+ },
+ "segments": [
+  {
+   "id": "C0",
+   "src": "clip",
+   "kind": "cold",
+   "in": 94.78,
+   "game_in": 95.5,
+   "frames": 21,
+   "rewind_frames": 9,
+   "fx": [
+    {
+     "do": "zoom",
+     "band": "game",
+     "z": 1.04,
+     "fx": 1.0,
+     "fy": 1.0
+    }
+   ]
+  },
+  {
+   "id": "E1",
+   "src": "clip",
+   "in": 0.28,
+   "out": 1.1,
+   "fx": [
+    {
+     "do": "punch",
+     "band": "cam",
+     "at": 0.38,
+     "amt": 0.15,
+     "dur": 0.08,
+     "fy": 0.4
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "src": "clip",
+   "in": 9.0,
+   "out": 10.22,
+   "game_in": 9.95
+  },
+  {
+   "id": "E3",
+   "src": "clip",
+   "in": 18.52,
+   "out": 23.2
+  },
+  {
+   "id": "E5",
+   "src": "clip",
+   "in": 24.88,
+   "out": 25.86
+  },
+  {
+   "id": "E6",
+   "src": "clip",
+   "in": 68.66,
+   "out": 70.46,
+   "game_in": 60.05,
+   "fx": [
+    {
+     "do": "grade",
+     "band": "both",
+     "look": "warm"
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "src": "clip",
+   "in": 88.6,
+   "out": 92.52,
+   "game_in": 61.85,
+   "fx": [
+    {
+     "do": "push",
+     "band": "cam",
+     "rate": 0.025,
+     "fy": 0.4
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "src": "clip",
+   "in": 93.1,
+   "out": 96.76,
+   "fx": [
+    {
+     "do": "punch",
+     "band": "cam",
+     "at": 1.7,
+     "amt": 0.16,
+     "dur": 0.09,
+     "fy": 0.4
+    },
+    {
+     "do": "zoom",
+     "band": "game",
+     "z": 1.04,
+     "fx": 1.0,
+     "fy": 1.0
+    },
+    {
+     "do": "push",
+     "band": "game",
+     "rate": 0.012,
+     "fx": 1.0,
+     "fy": 1.0
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "src": "clip",
+   "in": 104.82,
+   "out": 106.84,
+   "fx": [
+    {
+     "do": "push",
+     "band": "cam",
+     "rate": 0.03,
+     "until": 1.78,
+     "fy": 0.4
+    },
+    {
+     "do": "punch",
+     "band": "cam",
+     "at": 1.8,
+     "amt": 0.13,
+     "dur": 0.07,
+     "fy": 0.4
+    },
+    {
+     "do": "zoom",
+     "band": "game",
+     "z": 1.04,
+     "fx": 1.0,
+     "fy": 1.0
+    }
+   ]
+  },
+  {
+   "id": "FZ2",
+   "src": "clip",
+   "kind": "hold",
+   "at": 106.82,
+   "frames": 15,
+   "fx": [
+    {
+     "do": "zoom",
+     "band": "cam",
+     "z": 1.18,
+     "fy": 0.4
+    },
+    {
+     "do": "zoom",
+     "band": "game",
+     "z": 1.04,
+     "fx": 1.0,
+     "fy": 1.0
+    }
+   ]
+  }
+ ],
+ "captions": {
+  "hook_end": 1.66,
+  "hot": [
+   "SPIKE",
+   "INVISIBLE",
+   "EVADED",
+   "FUN",
+   "HOLY",
+   "COUNTY"
+  ],
+  "replace": [
+   {
+    "segs": [
+     "E9"
+    ],
+    "from": "VI",
+    "to": "6"
+   },
+   {
+    "segs": [
+     "E2"
+    ],
+    "from": "GOT",
+    "to": "GOT A"
+   }
+  ],
+  "drop": [
+   {
+    "segs": [
+     "E3"
+    ],
+    "src_from": 21.27,
+    "src_to": 21.35
+   }
+  ],
+  "npc": [
+   {
+    "src": "clip",
+    "speakers": [
+     "speaker_1",
+     "speaker_2",
+     "speaker_3"
+    ]
+   }
+  ],
+  "payoff": {
+   "seg": "E11",
+   "word": "ME",
+   "ignite": 0.05
+  }
+ },
+ "components": [
+  {
+   "use": "captions"
+  },
+  {
+   "use": "hook",
+   "line1": "KAI THINKS HE",
+   "keyword": "ESCAPED",
+   "trim_start": 0.45,
+   "out": 1.8,
+   "end": 2.2
+  },
+  {
+   "use": "police",
+   "at": "E2",
+   "to": "E3+1.62"
+  }
+ ],
+ "finish": [
+  {
+   "do": "punch",
+   "at": "FZ2",
+   "amt": 0.06,
+   "dur": 0.2
+  }
+ ],
+ "audio": {
+  "sfx": [
+   [
+    "boom",
+    "0",
+    0.4
+   ],
+   [
+    "whoosh",
+    "0",
+    0.3
+   ],
+   [
+    "ding",
+    "0.47",
+    0.4
+   ],
+   [
+    "rewind",
+    "E1-0.32",
+    0.7
+   ],
+   [
+    "siren",
+    "E2-0.28",
+    0.32
+   ],
+   [
+    "whoosh",
+    "E2-0.2",
+    0.3
+   ],
+   [
+    "whoosh",
+    "E10-0.08",
+    0.3
+   ],
+   [
+    "impact",
+    "E10",
+    0.4
+   ],
+   [
+    "ding",
+    "payoff",
+    0.32
+   ],
+   [
+    "scratch",
+    "FZ2-0.05",
+    0.42
+   ]
+  ],
+  "stem": -18.0,
+  "music": [
+   {
+    "cue": "busted",
+    "from": "0",
+    "to": "E1-0.05",
+    "fin": 0.02,
+    "fout": 0.3,
+    "offset": 3.6
+   },
+   {
+    "cue": "chase",
+    "from": "E1",
+    "to": "E6-0.02",
+    "fin": 0.05,
+    "fout": 0.08
+   },
+   {
+    "cue": "hype",
+    "from": "E6+0.6",
+    "to": "E10-0.02",
+    "fin": 0.05,
+    "fout": 0.04,
+    "offset": 2.14
+   },
+   {
+    "cue": "epic_reveal",
+    "from": "E10+0.02",
+    "to": "E11+0.1",
+    "fin": 0.15,
+    "fout": 0.2,
+    "offset": 6.76
+   },
+   {
+    "cue": "goofy",
+    "from": "E11+0.05",
+    "to": "FZ2-0.04",
+    "fin": 0.08,
+    "fout": 0.03
+   }
+  ],
+  "seg_gain": {
+   "C0": 0.6,
+   "E10": 1.4
+  },
+  "lifts": [
+   {
+    "from": "E3",
+    "to": "E3+1.52",
+    "gain": 1.5
+   }
+  ]
+ }
+}

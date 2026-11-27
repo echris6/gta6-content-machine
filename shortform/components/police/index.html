@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Police lights (9:16, 1080x1920, 30 fps). The cruiser's light bar, off-frame, washes the gameplay band: red from the left edge,
+     blue from the right, in the real LED double-flash pattern (flash, dip, flash, out; the other side answers half a cycle later).
+     Each flash is a screen-blended light wash (so it adds light to the scene instead of tinting it), a hot rim at the edge where
+     the bar is closest, and a faint cross-spill on the far side. The cam band (0-SEAM) is never lit. Footage: media/plate.mp4. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #band { position: absolute; left: 0; width: 1080px; overflow: hidden; }
+      .wash, .rim, .spill, .tint { position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0; will-change: opacity; }
+      .tint { mix-blend-mode: overlay; }
+    </style>
+    <script src="se-config.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3.5333" data-width="1080" data-height="1920">
+      <video id="plate" class="clip shot" src="media/plate.mp4" muted playsinline data-start="0" data-duration="3.5333" data-media-start="0" data-track-index="0"></video>
+      <div id="band">
+        <div class="tint" id="redT"></div><div class="wash" id="redW"></div><div class="rim" id="redR"></div><div class="spill" id="redS"></div>
+        <div class="tint" id="bluT"></div><div class="wash" id="bluW"></div><div class="rim" id="bluR"></div><div class="spill" id="bluS"></div>
+      </div>
+    </div>
+    <script>
+      const CONFIG = {
+        seam: 664,                         // gameplay band starts here (the cam above is never lit)
+        red: "255,36,48", blue: "40,96,255", gain: { red: 0.72, blue: 1.0 }, // red reads much hotter on daylight, so it is trimmed to match the blue
+        tint: 0.85, wash: 1.0, rim: 1.0, spill: 0.28, // peak opacities: overlay tint (colours the daylight), screen wash, edge rim, cross-spill
+        period: 0.8,                        // one full red+blue cycle, s
+        flash: [0.0, 0.10, 0.15, 0.32],     // double flash inside a half cycle: on, dip, on again, out
+        timing: { in: 0.0, rampIn: 0.18, out: 3.08, rampOut: 0.4, end: 3.5333 }
+      };
+      (function m(a, b) { for (const k in b) { const v = b[k]; if (v && typeof v === 'object' && !Array.isArray(v) && a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) m(a[k], v); else a[k] = v; } })(CONFIG, window.__SE || {});   // shortedit: per-edit overrides from se-config.js
+      (function () {
+        const C = CONFIG, T = C.timing, $ = (s) => document.querySelector(s);
+        const band = $("#band"); band.style.top = C.seam + "px"; band.style.height = (1920 - C.seam) + "px";
+        const g = (side, col) => {   // light falloff from an off-frame source just past the edge, centred on the band's upper third
+          const x = side === "L" ? "-12%" : "112%";
+          $("#" + (side === "L" ? "red" : "blu") + "W").style.background =
+            `radial-gradient(ellipse 78% 62% at ${x} 38%, rgba(${col},1) 0%, rgba(${col},.7) 32%, rgba(${col},.25) 60%, rgba(${col},0) 85%)`;
+          $("#" + (side === "L" ? "red" : "blu") + "T").style.background =
+            `linear-gradient(${side === "L" ? 90 : 270}deg, rgba(${col},1) 0%, rgba(${col},.75) 25%, rgba(${col},.2) 55%, rgba(${col},0) 75%)`;
+          $("#" + (side === "L" ? "red" : "blu") + "R").style.background = side === "L"
+            ? `linear-gradient(90deg, rgba(${col},1) 0%, rgba(${col},.5) 7%, rgba(${col},0) 22%)`
+            : `linear-gradient(270deg, rgba(${col},1) 0%, rgba(${col},.5) 7%, rgba(${col},0) 22%)`;
+          $("#" + (side === "L" ? "red" : "blu") + "S").style.background =
+            `radial-gradient(ellipse 70% 80% at ${side === "L" ? "105%" : "-5%"} 55%, rgba(${col},.9) 0%, rgba(${col},0) 70%)`;
+        };
+        g("L", C.red); g("R", C.blue);
+        const tl = gsap.timeline({ paused: true });
+        // envelope: the whole rig ramps in on the cut and out before the next one
+        tl.fromTo(band, { opacity: 0 }, { opacity: 1, duration: T.rampIn, ease: "power2.out", immediateRender: false }, T.in);
+        tl.to(band, { opacity: 0, duration: T.rampOut, ease: "power2.in" }, T.out);
+        const [on, dip, on2, off] = C.flash;
+        const pulse = (ids, t0, peaks) => {
+          ids.forEach((id, k) => {
+            const el = $(id), p = peaks[k];
+            tl.set(el, { opacity: p }, t0 + on);
+            tl.to(el, { opacity: p * 0.18, duration: dip - on, ease: "power1.in" }, t0 + on);
+            tl.set(el, { opacity: p }, t0 + on2);
+            tl.to(el, { opacity: 0, duration: off - on2, ease: "power2.out" }, t0 + on2);
+          });
+        };
+        for (let t = T.in; t < T.out + T.rampOut; t += C.period) {
+          pulse(["#redT", "#redW", "#redR", "#redS"], t, [C.tint, C.wash, C.rim, C.spill].map((v) => v * C.gain.red));
+          pulse(["#bluT", "#bluW", "#bluR", "#bluS"], t + C.period / 2, [C.tint, C.wash, C.rim, C.spill].map((v) => v * C.gain.blue));
+        }
+        tl.set({}, {}, T.end);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

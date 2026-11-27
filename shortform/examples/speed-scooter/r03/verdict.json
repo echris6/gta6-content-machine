@@ -1,0 +1,11 @@
+{"score": 6, "subscores": {"hook": 7, "story_pacing": 7, "graphics": 6, "captions": 7, "layout_footage": 7, "audio": 7},
+ "defects": [
+  {"t": 18.47, "what": "Broken render on the Wanted Level panel's entrance: the 'WANTED LEVEL' label shows at the top of the cam with no pink pill or panel for 5 frames (18.47-18.60). The panel then slides down across Speed's face (18.63-18.86)."},
+  {"t": 24.53, "what": "Broken render on the Wanted Level panel's exit: the panel flies up over Speed's face (24.43-24.50), then the bare 'WANTED LEVEL' text stays at the top of the frame for about 10 frames (24.53-24.83) after its container has gone."}
+ ],
+ "top_fixes": [
+  "Rebuild the Wanted Level panel's in and out animation as one locked unit (pop or scale in place, or slide in from the side) so the label never detaches (18.47, 24.53) and the panel never crosses Speed's face (18.63-18.86, 24.43-24.50). Consider dropping the stacked MOST WANTED (22.2-24.5), which makes the stack heavy.",
+  "Kill the dead air: the 11 SECONDS LATER card is static and nearly silent from 17.4 to 18.45, with digital zero from 17.9 to 18.45. Add a tick, riser or whoosh and trim the hold. The ending is a frozen frame from 34.37 and goes digitally silent from 35.05 to 35.63; end on the 'slow' echo or make it loop.",
+  "Fix the 27.2-28.6 captions: ELECTRICITY. / COUNT / THREE. / ONE- flicker by at about 4 frames each, placed from a collapsed zero-length transcript timing, while Speed's audible 'Oh my gosh' (27.49-28.61) has no caption. Also correct the mishear 'DAMN' (20.53), which makes the line read 'HANDS WHERE CAN- DAMN YOU EVEN MOVE A PINKY'. Lift the quiet game dialogue at 1.5-3.4 and 5.2-6.4, which sits 15+ LU under Speed (a hole inside the hook)."
+ ],
+ "pass": false}

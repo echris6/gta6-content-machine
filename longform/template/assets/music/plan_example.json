@@ -1,0 +1,68 @@
+{
+ "positive_global_styles": [
+  "instrumental",
+  "cinematic documentary score",
+  "fusion of dusty western Americana and 80s Miami synthwave",
+  "twangy baritone guitar with slide",
+  "analog synth bass pulse",
+  "tight modern drums",
+  "warm and confident",
+  "steady groove under narration"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "lyrics",
+  "spoken word",
+  "orchestral strings",
+  "comedy",
+  "silence at the start",
+  "fade in"
+ ],
+ "sections": [
+  {
+   "section_name": "Intrigue",
+   "positive_local_styles": [
+    "starts immediately",
+    "sparse",
+    "lone slide guitar swells",
+    "low synth drone",
+    "ticking hi-hat",
+    "92 bpm"
+   ],
+   "negative_local_styles": [
+    "big drums"
+   ],
+   "duration_ms": 30000,
+   "lines": []
+  },
+  {
+   "section_name": "Origin",
+   "positive_local_styles": [
+    "synth bass pulse enters",
+    "brushed snare",
+    "guitar motif",
+    "building"
+   ],
+   "negative_local_styles": [
+    "full drop"
+   ],
+   "duration_ms": 30000,
+   "lines": []
+  },
+  {
+   "section_name": "Count",
+   "positive_local_styles": [
+    "full groove",
+    "punchy kick and snare",
+    "guitar and synth lead trade the motif",
+    "confident"
+   ],
+   "negative_local_styles": [
+    "breakdown"
+   ],
+   "duration_ms": 30000,
+   "lines": []
+  }
+ ]
+}

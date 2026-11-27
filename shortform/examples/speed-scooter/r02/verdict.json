@@ -1,0 +1,12 @@
+{"score": 6, "subscores": {"hook": 7, "story_pacing": 6, "graphics": 6, "captions": 6, "layout_footage": 6, "audio": 5},
+ "defects": [
+  {"t": 0.4, "what": "Overlapping text 0.4-4.4 s: the LIVE ISHOWSPEED nameplate is drawn underneath the SCOOTER title. Its red pill and the letters 'SPEE' show through the title's letter holes and gaps on settled frames (still visible at 360x640)."},
+  {"t": 5.8, "what": "Caption out of sync: the bleeped word (bleep 5.77-6.01 s, transcript 'fuck' at 5.80) is shown as 'THE' for the whole bleep. 'F***' only appears at 5.967 s, 0.17-0.20 s late."},
+  {"t": 40.96, "what": "Audio cuts off mid-word (src arrest 45.38, the start of 'And I lost...') and drops to digital silence (-120 dBFS) for the last 1.1 s. Meanwhile Speed is visibly talking on cam and 'SLOW.' stays on screen, so it reads as an audio dropout."}
+ ],
+ "top_fixes": [
+  "Ending 40.96-42.07: don't end on 1.1 s of dead silence over a talking face. Either trim the picture to about 40.9 s with a short audio tail and fade, or let the line or a sting ring out to the last frame so the loop is clean.",
+  "Climax 31.2-38.9: cut the 3 s kneeling lull (31.2-34.4). Under or after the BUSTED card, play Speed's real scream ('OH MY GOODNESS, I JUST DIED', arrest src 26.1-30.8) instead of slow-mo plus a nearly silent ~1 s freeze (35.6-36.7). Shorten or punch in on the standing-up beat (36.8-38.9). Bleep and caption 'get the f*** off me' at 32.66; it is currently unbleeped and uncaptioned.",
+  "Graphics and captions: put the nameplate above the title, or hide it until the title leaves (0-4.4). Move or shrink the Wanted card so it stops covering Speed's mouth (16.8-22.6). Start F*** at 5.77 with the bleep. Caption 'HANDS WHERE I CAN-' (17.56-18.58). Add a one-beat bridge at 16.6 so 'here, have your car back' cutting to him back on the scooter with cops makes sense."
+ ],
+ "pass": false}

@@ -1,0 +1,3 @@
+# shortform/critic/
+
+`evidence.py VIDEO OUTDIR [--no-scribe]` builds the mechanical evidence pack every critic starts from (~7 s plus a Scribe call): `sheets/hook.png` (every frame 0–3 s), `sheets/flip_XX.png` (10 fps), `sheets/contact.png` (2 fps), `sheets/phone_XX.png` (phone size), `cuts/cut_NNN.png` (±3 frames per detected cut), `captions/words_XX.png` (one frame per word heard in a fresh transcript of the video), `frames/` (1 fps), `audio/{waveform.png,levels.csv,ebur128.txt,transcript_of_short.json}`, `stats.json` (loudness, flagged flash/black/white frames, freezes, silences, clipping, pops), `INDEX.md`. Needs numpy + pillow; the transcript needs `ELEVENLABS_API_KEY` (sent on curl's stdin, never on the command line). Works on 16:9 films too.
